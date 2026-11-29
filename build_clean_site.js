@@ -43,6 +43,8 @@ const gallery05B64 = fs.readFileSync(path.join(dir, 'gallery_05_base64.txt'), 'u
 const gallery06B64 = fs.readFileSync(path.join(dir, 'gallery_06_base64.txt'), 'utf8').trim();
 const sakibCartoonB64 = fs.readFileSync(path.join(dir, 'sakib_cartoon_base64.txt'), 'utf8').trim();
 const sakibWavingDoorB64 = fs.readFileSync(path.join(dir, 'sakib_waving_door_base64.txt'), 'utf8').trim();
+const ladyRobotWavingB64 = fs.readFileSync(path.join(dir, 'lady_robot_full_base64.txt'), 'utf8').trim();
+const ladyRobotAvatarB64 = fs.readFileSync(path.join(dir, 'lady_robot_avatar_base64.txt'), 'utf8').trim();
 
 const html = `<!DOCTYPE html>
 <html lang="bn">
@@ -463,6 +465,28 @@ const html = `<!DOCTYPE html>
     }
     .kid-float {
       animation: kidGentleFloat 2.5s ease-in-out infinite;
+    }
+    /* 3D Lady Robot Waving & Gentle Hover Animation */
+    @keyframes ladyRobotWave {
+      0%, 100% {
+        transform: rotate(0deg) translateY(0);
+      }
+      20% {
+        transform: rotate(-5deg) translateY(-5px);
+      }
+      40% {
+        transform: rotate(6deg) translateY(-2px);
+      }
+      60% {
+        transform: rotate(-6deg) translateY(-4px);
+      }
+      80% {
+        transform: rotate(4deg) translateY(-1px);
+      }
+    }
+    .lady-robot-waving {
+      transform-origin: 55% 82%;
+      animation: ladyRobotWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
     @keyframes burstPulse {
       0%, 100% { transform: scale(1); opacity: 0.9; }
@@ -5838,7 +5862,7 @@ const html = `<!DOCTYPE html>
             <li><a href="javascript:void(0)" onclick="navigateTo('teachers')" class="hover:text-blue-600" data-i18n="nav_teachers">শিক্ষক প্যানেল</a></li>
             <li><a href="javascript:void(0)" onclick="navigateTo('ebooks')" class="hover:text-blue-600" data-i18n="nav_ebooks">ই-বুক</a></li>
             <li><a href="javascript:void(0)" onclick="navigateTo('home'); setTimeout(() => document.getElementById('about-section')?.scrollIntoView({behavior:'smooth'}), 100);" class="hover:text-[#FF2E7E]" data-i18n="nav_about">আমাদের সম্পর্কে</a></li>
-            <li><a href="javascript:void(0)" onclick="openChottoBondhuWithDoorAnimation()" class="hover:text-sky-600 font-bold text-sky-600 flex items-center gap-1.5"><img src="${sakibCartoonB64}" class="w-5 h-5 rounded-full object-cover border border-sky-300 inline-block" /><span>ছোট্ট বন্ধু (AI সলভার)</span></a></li>
+            <li><a href="javascript:void(0)" onclick="openChottoBondhuWithDoorAnimation()" class="hover:text-sky-600 font-bold text-sky-600 flex items-center gap-1.5"><img src="${ladyRobotAvatarB64}" class="w-5 h-5 rounded-full object-cover border border-sky-300 inline-block" /><span>ছোট্ট বন্ধু (AI সলভার)</span></a></li>
           </ul>
         </div>
 
@@ -11688,16 +11712,18 @@ const html = `<!DOCTYPE html>
         <!-- Inside Room: Welcoming Animated Kid Avatar ("ছোট্ট বন্ধু") -->
         <div class="door-avatar-kid absolute inset-0 flex flex-col items-center justify-between pt-4 pb-3 px-3 z-10 pointer-events-none">
           
-          <!-- Character Container (Sakib smiling and waving) -->
-          <div class="relative w-full h-[265px] sm:h-[285px] flex items-end justify-center kid-float overflow-hidden rounded-t-full pt-4">
-            <img src="${sakibWavingDoorB64}" alt="স্বাধীন ভাই কার্টুন অবতার" class="w-full h-full object-contain object-bottom transform scale-90 translate-y-1 drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]" />
+          <!-- Character Container (3D Lady Robot Waving Mascot) -->
+          <div class="relative w-full h-[270px] sm:h-[295px] flex items-end justify-center overflow-hidden rounded-t-full pt-2">
+            <img src="${ladyRobotWavingB64}" alt="ছোট্ট বন্ধু রোবট অবতার" class="lady-robot-waving w-full h-full object-contain object-bottom transform scale-95 translate-y-1 drop-shadow-[0_12px_32px_rgba(34,211,238,0.45)]" />
           </div>
 
           <!-- Speech Bubble directly below character -->
-          <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-sky-200 text-center max-w-[280px] pointer-events-auto">
-            <p class="text-sky-700 font-extrabold text-sm sm:text-base">আসসালামু আলাইকুম! 👋</p>
-            <p class="text-slate-700 text-xs sm:text-sm mt-1 font-bold leading-relaxed">
-              আপনি কি <span class="text-sky-600">problem face</span> করছেন? তাহলে <span class="text-blue-600">enter</span> করুন <span class="text-sky-600 font-extrabold underline decoration-sky-300">ছোট্ট বন্ধুর দুনিয়ায়</span>!
+          <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-sky-200 text-center max-w-[290px] pointer-events-auto">
+            <p class="text-sky-600 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1">
+              <span>🤖</span> <span>ছোট্ট বন্ধু AI</span> <span>✨</span>
+            </p>
+            <p class="text-slate-900 text-xs sm:text-sm mt-1 font-extrabold leading-snug">
+              "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!" 👋💙
             </p>
           </div>
         </div>
@@ -11749,7 +11775,7 @@ const html = `<!DOCTYPE html>
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="flex items-center gap-1.5">
-          <img src="${sakibCartoonB64}" alt="ছোট্ট বন্ধু" class="w-7 h-7 rounded-lg object-cover border border-sky-300 shadow-xs" />
+          <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-7 h-7 rounded-lg object-cover border border-sky-300 shadow-xs bg-sky-50" />
           <span class="font-extrabold text-sm text-slate-800">ছোট্ট বন্ধু</span>
           <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold border border-emerald-200">Live AI</span>
         </div>
@@ -11770,7 +11796,7 @@ const html = `<!DOCTYPE html>
         <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl p-0.5 bg-gradient-to-tr from-sky-400 to-purple-500 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-              <img src="${sakibCartoonB64}" alt="ছোট্ট বন্ধু" class="w-full h-full rounded-[10px] object-cover" />
+              <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-full h-full rounded-[10px] object-cover bg-sky-50" />
             </div>
             <div>
               <h2 class="font-extrabold text-base text-slate-900 leading-tight">ছোট্ট বন্ধু</h2>
@@ -11832,11 +11858,11 @@ const html = `<!DOCTYPE html>
         <!-- Welcome Screen (Shown when conversation is empty) -->
         <div id="chottoBondhuWelcomeScreen" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center pt-8 pb-4">
           
-          <!-- Animated Avatar -->
+          <!-- Animated Avatar (3D Lady Robot) -->
           <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-500 shadow-xl shadow-sky-300/50 mb-4 kid-float">
-            <img src="${sakibCartoonB64}" alt="স্বাধীন ভাই (ছোট্ট বন্ধু)" class="w-full h-full rounded-full object-cover object-top border-2 border-white shadow-inner" />
+            <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু AI" class="w-full h-full rounded-full object-cover object-center border-2 border-white shadow-inner bg-sky-50" />
             <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white shadow-md border border-sky-200 flex items-center justify-center text-xs">
-              ✨
+              🤖
             </div>
           </div>
 
@@ -12004,7 +12030,7 @@ const html = `<!DOCTYPE html>
     let currentChottoImage = null;
     let chottoVoiceEnabled = false; // Voice completely muted per user preference
     let chottoEntranceTimer = null;
-    const SAKIB_AVATAR_B64 = '${sakibCartoonB64}';
+    const SAKIB_AVATAR_B64 = '${ladyRobotAvatarB64}';
     let chottoConversation = [];
 
     // Open Entrance with 3D Door Animation (Window stays open until user clicks Enter)
@@ -12021,7 +12047,7 @@ const html = `<!DOCTYPE html>
       // Trigger door swing after 150ms
       setTimeout(() => {
         portal.classList.add('door-open');
-        playDoorGreetingAudio();
+        playRobotGreetingSpeech();
       }, 150);
 
       // Support pressing 'Enter' key on keyboard to enter studio immediately
@@ -12087,25 +12113,49 @@ const html = `<!DOCTYPE html>
       sidebar.classList.toggle('shadow-2xl');
     }
 
-    // Audio Chime on Entrance Door (Restored gentle Web Audio Chime per user request)
-    function playDoorGreetingAudio() {
+    // Lady Robot Bangla Voice Greeting on Entrance Door
+    function playRobotGreetingSpeech() {
+      // 1. Soft futuristic chime
       try {
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-        osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
-        osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+        osc.frequency.exponentialRampToValueAtTime(880.00, audioCtx.currentTime + 0.12); // A5
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
         osc.connect(gain);
         gain.connect(audioCtx.destination);
         osc.start();
-        osc.stop(audioCtx.currentTime + 0.5);
+        osc.stop(audioCtx.currentTime + 0.25);
+      } catch (e) {}
+
+      // 2. Bangla speech synthesis utterance
+      try {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+
+        const speechText = 'আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো';
+        const utterance = new SpeechSynthesisUtterance(speechText);
+        utterance.rate = 0.92;
+        utterance.pitch = 1.35; // Sweet feminine robot tone
+        utterance.lang = 'bn-BD';
+
+        const voices = window.speechSynthesis.getVoices();
+        const banglaVoice = voices.find(v => (v.lang && (v.lang.startsWith('bn') || v.lang.includes('BD') || v.lang.includes('IN'))) || (v.name && (v.name.toLowerCase().includes('bangla') || v.name.toLowerCase().includes('bengali'))));
+        if (banglaVoice) {
+          utterance.voice = banglaVoice;
+        }
+
+        window.speechSynthesis.speak(utterance);
       } catch (e) {
-        // AudioContext restricted or unavailable
+        console.warn('Robot speech synthesis unavailable:', e);
       }
+    }
+
+    function playDoorGreetingAudio() {
+      playRobotGreetingSpeech();
     }
 
     function toggleChottoVoice() {
