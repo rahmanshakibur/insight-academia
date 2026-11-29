@@ -466,27 +466,27 @@ const html = `<!DOCTYPE html>
     .kid-float {
       animation: kidGentleFloat 2.5s ease-in-out infinite;
     }
-    /* 3D Lady Robot Waving & Gentle Hover Animation */
-    @keyframes ladyRobotWave {
+    /* 3D Cute Female Avatar Waving & Gentle Hover Animation */
+    @keyframes femaleAvatarWave {
       0%, 100% {
         transform: rotate(0deg) translateY(0);
       }
       20% {
-        transform: rotate(-5deg) translateY(-5px);
+        transform: rotate(4deg) translateY(-4px);
       }
       40% {
-        transform: rotate(6deg) translateY(-2px);
+        transform: rotate(-4deg) translateY(-2px);
       }
       60% {
-        transform: rotate(-6deg) translateY(-4px);
+        transform: rotate(5deg) translateY(-4px);
       }
       80% {
-        transform: rotate(4deg) translateY(-1px);
+        transform: rotate(-2deg) translateY(-1px);
       }
     }
-    .lady-robot-waving {
-      transform-origin: 55% 82%;
-      animation: ladyRobotWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    .female-avatar-waving, .lady-robot-waving {
+      transform-origin: 50% 82%;
+      animation: femaleAvatarWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
     }
     @keyframes burstPulse {
       0%, 100% { transform: scale(1); opacity: 0.9; }
@@ -11712,18 +11712,18 @@ const html = `<!DOCTYPE html>
         <!-- Inside Room: Welcoming Animated Kid Avatar ("ছোট্ট বন্ধু") -->
         <div class="door-avatar-kid absolute inset-0 flex flex-col items-center justify-between pt-4 pb-3 px-3 z-10 pointer-events-none">
           
-          <!-- Character Container (3D Lady Robot Waving Mascot) -->
+          <!-- Character Container (3D Female Avatar Waving Mascot) -->
           <div class="relative w-full h-[270px] sm:h-[295px] flex items-end justify-center overflow-hidden rounded-t-full pt-2">
-            <img src="${ladyRobotWavingB64}" alt="ছোট্ট বন্ধু রোবট অবতার" class="lady-robot-waving w-full h-full object-contain object-bottom transform scale-95 translate-y-1 drop-shadow-[0_12px_32px_rgba(34,211,238,0.45)]" />
+            <img src="${ladyRobotWavingB64}" alt="ছোট্ট বন্ধু ৩D অবতার" class="female-avatar-waving w-full h-full object-contain object-bottom transform scale-95 translate-y-1 drop-shadow-[0_12px_30px_rgba(14,165,233,0.38)]" />
           </div>
 
           <!-- Speech Bubble directly below character -->
           <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-sky-200 text-center max-w-[290px] pointer-events-auto">
             <p class="text-sky-600 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1">
-              <span>🤖</span> <span>ছোট্ট বন্ধু AI</span> <span>✨</span>
+              <span>✨</span> <span>ছোট্ট বন্ধু AI</span> <span>👋</span>
             </p>
             <p class="text-slate-900 text-xs sm:text-sm mt-1 font-extrabold leading-snug">
-              "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!" 👋💙
+              "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!" 💡💙
             </p>
           </div>
         </div>
@@ -11862,7 +11862,7 @@ const html = `<!DOCTYPE html>
           <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-500 shadow-xl shadow-sky-300/50 mb-4 kid-float">
             <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু AI" class="w-full h-full rounded-full object-cover object-center border-2 border-white shadow-inner bg-sky-50" />
             <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white shadow-md border border-sky-200 flex items-center justify-center text-xs">
-              🤖
+              ✨
             </div>
           </div>
 
@@ -12138,8 +12138,8 @@ const html = `<!DOCTYPE html>
 
         const speechText = 'আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো';
         const utterance = new SpeechSynthesisUtterance(speechText);
-        utterance.rate = 0.92;
-        utterance.pitch = 1.35; // Sweet feminine robot tone
+        utterance.rate = 0.94;
+        utterance.pitch = 1.25; // Sweet friendly female mentor tone
         utterance.lang = 'bn-BD';
 
         const voices = window.speechSynthesis.getVoices();
