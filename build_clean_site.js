@@ -9114,11 +9114,11 @@ const html = `<!DOCTYPE html>
         setTimeout(() => {
           if (typeof showRealAdminPanel === 'function') {
             showRealAdminPanel();
-            if (typeof switchAdminTab === 'function') {
-              switchAdminTab(adminParam === 'students' ? 'students' : adminParam);
-            }
+            const validTabs = ['dashboard', 'total', 'pending', 'previous', 'deleted', 'students'];
+            const targetTab = validTabs.includes(adminParam) ? adminParam : 'dashboard';
+            switchAdminTab(targetTab);
           }
-        }, 350);
+        }, 150);
       }
 
       if (searchParams.get('preview_video')) {
