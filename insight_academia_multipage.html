@@ -10568,6 +10568,88 @@
       }
     }
 
+    function parseAmountToNumber(amountStr) {
+      if (typeof amountStr === 'number') return amountStr;
+      if (!amountStr) return 0;
+      const bnToEn = String(amountStr).replace(/[০-৯]/g, function(d) {
+        return '০১২৩৪৫৬৭৮৯'.indexOf(d);
+      });
+      const clean = bnToEn.replace(/[^0-9]/g, '');
+      return parseInt(clean, 10) || 0;
+    }
+
+    function addApprovedStudentToDirectory(order) {
+      if (!order) return;
+      const student = order.student || {};
+      const phone = student.phone || order.senderNumber || '01700000000';
+      const name = student.name || 'শিক্ষার্থী';
+      const cleanPhone = phone.replace(/[^0-9]/g, '');
+      const email = student.email || (cleanPhone ? cleanPhone + '@insight.edu' : 'student@insight.edu');
+      const authProvider = student.authProvider || (email.includes('@gmail') ? 'google' : 'phone_otp');
+      const lastDeviceName = student.lastDeviceName || 'Windows PC (Chrome)';
+      const enrolledCourse = order.courseTitle || order.course || 'অনলাইন কোর্স';
+      const amountPaid = order.amount || '৳ 0';
+
+      let list = [];
+      try {
+        const cached = localStorage.getItem('insight_admin_students');
+        if (cached) list = JSON.parse(cached) || [];
+      } catch (e) {}
+      if (!Array.isArray(list)) list = [];
+
+      const existingIdx = list.findIndex(function(s) {
+        return (s.phone && phone && s.phone === phone) || (s.email && email && s.email.toLowerCase() === email.toLowerCase());
+      });
+
+      const studentEntry = {
+        name: name,
+        phone: phone,
+        email: email,
+        authProvider: authProvider,
+        lastDeviceName: lastDeviceName,
+        lastLogin: new Date().toISOString(),
+        enrolledCourse: enrolledCourse,
+        amountPaid: amountPaid
+      };
+
+      if (existingIdx !== -1) {
+        list[existingIdx] = Object.assign({}, list[existingIdx], studentEntry);
+      } else {
+        list.unshift(studentEntry);
+      }
+
+      adminStudentsList = list;
+      try {
+        localStorage.setItem('insight_admin_students', JSON.stringify(list));
+      } catch(e) {}
+      updateStudentsBadgeCount();
+
+      if (typeof fbDb !== 'undefined' && fbDb) {
+        try {
+          const docId = cleanPhone || ('std_' + Date.now());
+          fbDb.collection('students').doc(docId).set(studentEntry, { merge: true });
+        } catch(e) {}
+      }
+    }
+
+    function removeStudentIfNoApprovedOrders(order) {
+      if (!order) return;
+      const phone = (order.student && order.student.phone) || order.senderNumber;
+      if (!phone) return;
+      const allOrders = getAllOrders();
+      const hasOtherApproved = allOrders.some(function(o) {
+        const oPhone = (o.student && o.student.phone) || o.senderNumber;
+        return o.id !== order.id && o.status === 'approved' && oPhone === phone;
+      });
+      if (!hasOtherApproved) {
+        adminStudentsList = adminStudentsList.filter(function(s) { return s.phone !== phone; });
+        try {
+          localStorage.setItem('insight_admin_students', JSON.stringify(adminStudentsList));
+        } catch(e) {}
+        updateStudentsBadgeCount();
+      }
+    }
+
     function ensureInitialAdminOrders() {
       let orders = [];
       try {
@@ -10578,7 +10660,30 @@
       const cleanedOrders = (orders || []).filter(function(o) {
         return o && o.id && !['ORD-251744', 'ORD-199707', 'ORD-448201', 'ORD-328206'].includes(o.id);
       });
-      if (cleanedOrders.length !== (orders || []).length) {
+
+      // If empty, add initial pending order for Noyon vai
+      if (cleanedOrders.length === 0) {
+        cleanedOrders.push({
+          id: 'ORD-782910',
+          course: 'ssc_math',
+          courseTitle: 'SSC-27 Math Suggestion Course (গণিত)',
+          method: 'bkash',
+          amount: '৳ ১৯৯',
+          senderNumber: '01712345678',
+          trxId: 'BLA8492015',
+          student: {
+            name: 'নয়ন ভাই',
+            phone: '01712345678',
+            email: 'noyon.vai@gmail.com',
+            college: 'ঢাকা কলেজ'
+          },
+          status: 'pending',
+          submittedAt: new Date().toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true }),
+          timestamp: Date.now() - 3600000
+        });
+      }
+
+      if (cleanedOrders.length !== (orders || []).length || orders.length === 0) {
         localStorage.setItem('insight_all_orders', JSON.stringify(cleanedOrders));
       }
     }
@@ -10719,43 +10824,55 @@
     let adminStudentsSearchQuery = '';
 
     async function loadAdminStudents() {
-      // 0. Check localStorage cached students
+      let list = [];
       try {
         const cached = localStorage.getItem('insight_admin_students');
         if (cached) {
           const parsed = JSON.parse(cached);
           if (Array.isArray(parsed)) {
-            adminStudentsList = parsed;
-            updateStudentsBadgeCount();
-            return adminStudentsList;
+            list = parsed;
           }
         }
       } catch (e) {}
 
-      const list = [];
-
-      // 1. Fetch from Firestore students collection
-      if (fbDb) {
+      // 1. Fetch from Firestore students collection if available
+      if (typeof fbDb !== 'undefined' && fbDb) {
         try {
           const snapshot = await fbDb.collection('students').get();
           snapshot.forEach(doc => {
-            list.push(doc.data());
+            const data = doc.data();
+            if (data && data.phone && !list.some(s => s.phone === data.phone)) {
+              list.push(data);
+            }
           });
         } catch (e) {
           console.warn('Firestore load notice:', e);
         }
       }
 
-      // 2. Fetch local storage cached leads
-      try {
-        const localLead = localStorage.getItem('insight_student_lead');
-        if (localLead) {
-          const parsed = JSON.parse(localLead);
-          if (parsed && parsed.phone && !list.some(s => s.phone === parsed.phone)) {
-            list.unshift(parsed);
-          }
+      // 2. Add students from all approved orders if not already present
+      const allOrders = getAllOrders();
+      const approvedOrders = allOrders.filter(function(o) { return o.status === 'approved'; });
+      approvedOrders.forEach(function(o) {
+        if (!o.student) return;
+        const phone = o.student.phone || o.senderNumber;
+        const name = o.student.name || 'শিক্ষার্থী';
+        if (!phone) return;
+        const exists = list.some(function(s) { return s.phone === phone; });
+        if (!exists) {
+          const cleanPhone = phone.replace(/[^0-9]/g, '');
+          list.unshift({
+            name: name,
+            phone: phone,
+            email: o.student.email || (cleanPhone ? cleanPhone + '@insight.edu' : 'student@insight.edu'),
+            authProvider: o.student.authProvider || (o.student.email && o.student.email.includes('@gmail') ? 'google' : 'phone_otp'),
+            lastDeviceName: o.student.lastDeviceName || 'Windows PC (Chrome)',
+            lastLogin: o.approvedAt || new Date().toISOString(),
+            enrolledCourse: o.courseTitle || o.course || 'অনলাইন কোর্স',
+            amountPaid: o.amount || '৳ 0'
+          });
         }
-      } catch (e) {}
+      });
 
       // 3. Fallback mock / demo students if empty
       if (list.length === 0) {
@@ -10765,7 +10882,9 @@
           email: 'sakibur@insight.edu',
           authProvider: 'phone_otp',
           lastDeviceName: 'Windows PC (Chrome)',
-          lastLogin: new Date().toISOString()
+          lastLogin: new Date().toISOString(),
+          enrolledCourse: 'SSC-27 Math Suggestion Course (গণিত)',
+          amountPaid: '৳ ১৯৯'
         });
         list.push({
           name: 'Tanvir Ahmed',
@@ -10773,7 +10892,9 @@
           email: 'tanvir.student@gmail.com',
           authProvider: 'google',
           lastDeviceName: 'Android Mobile (Chrome)',
-          lastLogin: new Date(Date.now() - 3600000).toISOString()
+          lastLogin: new Date(Date.now() - 3600000).toISOString(),
+          enrolledCourse: 'SSC-27 English Suggestion Course (ইংরেজি)',
+          amountPaid: '৳ ২৯৯'
         });
       }
 
@@ -11027,7 +11148,7 @@
       const realApproved = allRealOrders.filter(function(o) { return o.status === 'approved'; });
       let realRevenueNum = 0;
       realApproved.forEach(function(o) {
-        const amt = parseInt((o.amount || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        const amt = parseAmountToNumber(o.amount);
         realRevenueNum += amt;
       });
 
@@ -11057,19 +11178,48 @@
       if (gVisTitle) gVisTitle.innerText = currentData.nameEn + ' Total Visitors Movement';
       if (gVisTotal) gVisTotal.innerText = '0 Visitors';
 
-      // Render the 2 SVG Graphs with currentData points
-      renderRevenueSvg(currentData);
+      // Render the 2 SVG Graphs with dynamic revenue data
+      renderRevenueSvg(currentData, realRevenueNum);
       renderVisitorSvg(currentData);
 
       // Render quick pending queue in dashboard
       renderDashboardPendingPreview();
     }
 
-    function renderRevenueSvg(data) {
+    function renderRevenueSvg(data, overrideRealRev) {
       const container = document.getElementById('containerRevenueGraph');
       if (!container) return;
       const currentData = data || monthlyHistoryData[currentMonthHistoryIndex] || monthlyHistoryData[0];
-      const points = currentData.revPoints;
+      let points = currentData.revPoints;
+
+      if (currentMonthHistoryIndex === 0) {
+        let realRev = (typeof overrideRealRev === 'number') ? overrideRealRev : 0;
+        if (typeof overrideRealRev === 'undefined') {
+          const allRealOrders = getAllOrders();
+          const realApproved = allRealOrders.filter(function(o) { return o.status === 'approved'; });
+          realApproved.forEach(function(o) { realRev += parseAmountToNumber(o.amount); });
+        }
+
+        if (realRev === 0) {
+          points = [
+            {w: '1st Week', val: '৳ 0', x: 45, y: 185},
+            {w: '2nd Week', val: '৳ 0', x: 195, y: 185},
+            {w: '3rd Week', val: '৳ 0', x: 355, y: 185},
+            {w: '4th Week', val: '৳ 0', x: 515, y: 185}
+          ];
+        } else {
+          const p1 = Math.round(realRev * 0.15);
+          const p2 = Math.round(realRev * 0.4);
+          const p3 = Math.round(realRev * 0.75);
+          const p4 = realRev;
+          points = [
+            {w: '1st Week', val: '৳ ' + p1.toLocaleString(), x: 45, y: 175},
+            {w: '2nd Week', val: '৳ ' + p2.toLocaleString(), x: 195, y: 145},
+            {w: '3rd Week', val: '৳ ' + p3.toLocaleString(), x: 355, y: 105},
+            {w: '4th Week', val: '৳ ' + p4.toLocaleString(), x: 515, y: 55}
+          ];
+        }
+      }
 
       const pathD = 'M ' + points[0].x + ' ' + points[0].y + 
         ' C 110 ' + (points[0].y - 15) + ', 130 ' + (points[1].y + 15) + ', ' + points[1].x + ' ' + points[1].y +
@@ -11389,12 +11539,16 @@
         order.approvedAt = new Date().toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
         saveAllOrders(orders);
 
+        // Add student to Registered Students Directory
+        addApprovedStudentToDirectory(order);
+
         // Unlock course access
         localStorage.setItem('insight_enrolled_' + order.course, JSON.stringify(order.student));
         localStorage.setItem('insight_order_' + order.course, JSON.stringify(order));
 
-        showToast('🎉 Order #' + orderId + ' Approved! Classroom access granted.', 'success');
+        showToast('🎉 Order #' + orderId + ' Approved! Classroom access granted & Student added to directory.', 'success');
         updateCourseEnrollNotice();
+        renderAdminDashboard();
         switchAdminTab(currentAdminTab);
       }
     }
@@ -11411,8 +11565,12 @@
         localStorage.removeItem('insight_enrolled_' + order.course);
         localStorage.setItem('insight_order_' + order.course, JSON.stringify(order));
 
+        // If removed from approved, sync student list
+        removeStudentIfNoApprovedOrders(order);
+
         showToast('🗑️ Order #' + orderId + ' deleted (moved to Recycle Bin).', 'info');
         updateCourseEnrollNotice();
+        renderAdminDashboard();
         switchAdminTab(currentAdminTab);
       }
     }
@@ -11425,11 +11583,15 @@
         order.approvedAt = new Date().toLocaleString('en-US', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: true });
         saveAllOrders(orders);
 
+        // Add student to Registered Students Directory
+        addApprovedStudentToDirectory(order);
+
         localStorage.setItem('insight_enrolled_' + order.course, JSON.stringify(order.student));
         localStorage.setItem('insight_order_' + order.course, JSON.stringify(order));
 
-        showToast('♻️ Order #' + orderId + ' restored & approved successfully!', 'success');
+        showToast('♻️ Order #' + orderId + ' restored & approved successfully! Student added to directory.', 'success');
         updateCourseEnrollNotice();
+        renderAdminDashboard();
         switchAdminTab(currentAdminTab);
       }
     }
@@ -11441,7 +11603,11 @@
         order.status = 'pending';
         saveAllOrders(orders);
 
+        // Remove student from directory if no other approved orders
+        removeStudentIfNoApprovedOrders(order);
+
         showToast('↩️ Order #' + orderId + ' returned to pending list.', 'info');
+        renderAdminDashboard();
         switchAdminTab(currentAdminTab);
       }
     }
