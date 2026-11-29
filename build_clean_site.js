@@ -11718,12 +11718,10 @@ const html = `<!DOCTYPE html>
           </div>
 
           <!-- Speech Bubble directly below character -->
-          <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-sky-200 text-center max-w-[290px] pointer-events-auto">
-            <p class="text-sky-600 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1">
-              <span>✨</span> <span>ছোট্ট বন্ধু AI</span> <span>👋</span>
-            </p>
+          <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-200 text-center max-w-[290px] pointer-events-auto">
+            <p class="text-emerald-700 font-extrabold text-xs sm:text-sm">ছোট্ট বন্ধু AI</p>
             <p class="text-slate-900 text-xs sm:text-sm mt-1 font-extrabold leading-snug">
-              "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!" 💡💙
+              "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!"
             </p>
           </div>
         </div>
@@ -11766,48 +11764,49 @@ const html = `<!DOCTYPE html>
   </div>
 
   <!-- 2. Fullscreen AI Studio Interface (Inspired by Gemini) -->
-  <div id="chottoBondhuStudioModal" class="hidden fixed inset-0 z-[99999] bg-[#f8fafc] text-slate-800 flex flex-col md:flex-row overflow-hidden select-text">
+  <div id="chottoBondhuStudioModal" class="hidden fixed inset-0 z-[99999] bg-gradient-to-br from-[#f2faf5] via-white to-[#edf9f2] text-slate-800 flex flex-col md:flex-row overflow-hidden select-text">
 
     <!-- Mobile Header -->
-    <div class="md:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-sky-100 shadow-xs z-30">
+    <div class="md:hidden flex items-center justify-between px-4 py-3 bg-white/95 border-b border-emerald-100 shadow-xs z-30">
       <div class="flex items-center gap-2">
-        <button onclick="toggleChottoBondhuSidebar()" class="p-1.5 rounded-lg text-slate-600 hover:bg-sky-50">
+        <button onclick="toggleChottoBondhuSidebar()" class="p-1.5 rounded-lg text-slate-600 hover:bg-emerald-50">
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="flex items-center gap-1.5">
-          <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-7 h-7 rounded-lg object-cover border border-sky-300 shadow-xs bg-sky-50" />
+          <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-7 h-7 rounded-lg object-cover border border-emerald-300 shadow-xs bg-emerald-50" />
           <span class="font-extrabold text-sm text-slate-800">ছোট্ট বন্ধু</span>
-          <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-600 text-[10px] font-bold border border-emerald-200">Live AI</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">Live AI</span>
         </div>
       </div>
       <div class="flex items-center gap-1">
-        <button onclick="closeChottoBondhuStudio()" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500 hover:text-slate-800" title="প্রস্থান">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        <button onclick="closeChottoBondhuStudio()" class="px-3 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs flex items-center gap-1 shadow-xs transition" title="মূল ওয়েবসাইটে ফিরে যান">
+          <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+          <span>ফিরে যান</span>
         </button>
       </div>
     </div>
 
     <!-- Left Sidebar (Gemini Style) -->
-    <div id="chottoBondhuSidebar" class="hidden md:flex flex-col justify-between w-72 lg:w-80 h-full bg-white border-r border-sky-100 p-4 shrink-0 transition-transform z-40">
+    <div id="chottoBondhuSidebar" class="hidden md:flex flex-col justify-between w-72 lg:w-80 h-full bg-white/95 border-r border-emerald-100/90 p-4 shrink-0 transition-transform z-40 shadow-xs">
       
       <!-- Top: Brand, New Chat Button & Chat History -->
       <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
         <!-- Brand Header -->
-        <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+        <div class="flex items-center justify-between pb-3 border-b border-emerald-50 shrink-0">
           <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl p-0.5 bg-gradient-to-tr from-sky-400 to-purple-500 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
-              <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-full h-full rounded-[10px] object-cover bg-sky-50" />
+            <div class="w-9 h-9 rounded-xl p-0.5 bg-gradient-to-tr from-emerald-400 to-teal-500 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
+              <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু" class="w-full h-full rounded-[10px] object-cover bg-emerald-50" />
             </div>
             <div>
               <h2 class="font-extrabold text-base text-slate-900 leading-tight">ছোট্ট বন্ধু</h2>
-              <p class="text-[11px] font-medium text-sky-600">ইনসাইট একাডেমিয়া AI সলভার</p>
+              <p class="text-[11px] font-medium text-emerald-700">ইনসাইট একাডেমিয়া AI সলভার</p>
             </div>
           </div>
         </div>
 
         <!-- New Chat Button -->
-        <button onclick="createNewChatSession()" class="mt-3 w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-98 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer shrink-0">
-          <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+        <button onclick="createNewChatSession()" class="mt-3 w-full py-2.5 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-98 text-emerald-900 font-bold text-xs sm:text-sm border border-emerald-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer shrink-0">
+          <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           <span>+ New Chat</span>
         </button>
 
@@ -11820,34 +11819,25 @@ const html = `<!DOCTYPE html>
 
       </div>
 
-      <!-- Bottom: Return Button -->
-      <div class="pt-3 border-t border-slate-100 shrink-0">
-        <button onclick="closeChottoBondhuStudio()" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition flex items-center justify-center gap-2">
-          <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-          <span>মূল ওয়েবসাইটে ফিরে যান</span>
-        </button>
-      </div>
-
     </div>
 
     <!-- Main Workspace Area -->
-    <div class="flex-1 flex flex-col h-full overflow-hidden bg-[#f8fafc] relative">
+    <div class="flex-1 flex flex-col h-full overflow-hidden bg-gradient-to-b from-[#f2faf5] via-white to-[#edf9f2] relative">
       
       <!-- Desktop Header Bar -->
-      <div class="hidden md:flex items-center justify-between px-6 py-3.5 bg-white border-b border-sky-100 shadow-xs z-20">
-        <div></div>
+      <div class="hidden md:flex items-center justify-between px-6 py-3.5 bg-white/90 backdrop-blur-xs border-b border-emerald-100/90 shadow-2xs z-20">
+        <div>
+          <!-- Return to Main Website Button (Prominently placed at top-left in RED per user request) -->
+          <button onclick="closeChottoBondhuStudio()" class="bg-red-600 hover:bg-red-700 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm hover:shadow transition-all cursor-pointer">
+            <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>মূল ওয়েবসাইটে ফিরে যান</span>
+          </button>
+        </div>
 
         <div class="flex items-center gap-2">
-          
-
           <!-- Clear Chat -->
-          <button onclick="resetChottoBondhuChat()" class="p-2 rounded-xl text-slate-500 hover:text-slate-800 hover:bg-slate-100 transition" title="চ্যাট ক্লিয়ার করুন">
+          <button onclick="resetChottoBondhuChat()" class="p-2 rounded-xl text-slate-500 hover:text-emerald-800 hover:bg-emerald-50 transition" title="চ্যাট ক্লিয়ার করুন">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-          </button>
-
-          <!-- Close Studio Button -->
-          <button onclick="closeChottoBondhuStudio()" class="w-8 h-8 rounded-full hover:bg-slate-100 flex items-center justify-center text-slate-500 hover:text-slate-800 font-bold transition ml-2" title="প্রস্থান">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
           </button>
         </div>
       </div>
@@ -11858,71 +11848,68 @@ const html = `<!DOCTYPE html>
         <!-- Welcome Screen (Shown when conversation is empty) -->
         <div id="chottoBondhuWelcomeScreen" class="max-w-2xl mx-auto flex flex-col items-center justify-center text-center pt-8 pb-4">
           
-          <!-- Animated Avatar (3D Lady Robot) -->
-          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-sky-400 via-indigo-400 to-purple-500 shadow-xl shadow-sky-300/50 mb-4 kid-float">
-            <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু AI" class="w-full h-full rounded-full object-cover object-center border-2 border-white shadow-inner bg-sky-50" />
-            <div class="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-white shadow-md border border-sky-200 flex items-center justify-center text-xs">
-              ✨
-            </div>
+          <!-- Animated Avatar (3D Female Avatar) -->
+          <div class="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-400 via-teal-300 to-green-500 shadow-xl shadow-emerald-200/50 mb-4 kid-float">
+            <img src="${ladyRobotAvatarB64}" alt="ছোট্ট বন্ধু AI" class="w-full h-full rounded-full object-cover object-center border-2 border-white shadow-inner bg-emerald-50" />
           </div>
 
           <!-- Welcoming Headlines -->
-          <h2 class="text-xl sm:text-2xl font-extrabold text-sky-600 tracking-tight mt-2">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-emerald-900 tracking-tight mt-2">
             কেমন আছো? আমি তোমার ছোট্ট বন্ধু!
           </h2>
-          <p class="text-xs text-slate-500 mt-1 max-w-md">
+          <p class="text-xs text-slate-600 mt-1 max-w-md">
             নিচের যেকোনো একটি প্রশ্নে ক্লিক করো অথবা তোমার পড়া ও অংকের প্রশ্ন নিচে টাইপ করো:
           </p>
 
           <!-- Quick Prompt Buttons (8 One-Click Helpers requested by user) -->
           <div class="mt-5 max-w-xl w-full text-left">
-            <p class="text-center text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">💡 এক ক্লিকে সমাধান শুরু করো:</p>
+            <p class="text-center text-[11px] font-bold text-emerald-800/80 uppercase tracking-wider mb-2.5">এক ক্লিকে সমাধান শুরু করো:</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
               
               <!-- HSC Physics -->
-              <button onclick="sendQuickPrompt('HSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('HSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">⚡</span>
                 <span class="truncate">HSC physics গুরুত্বপূর্ণ সূত্র</span>
               </button>
 
               <!-- HSC Accounting -->
-              <button onclick="sendQuickPrompt('HSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('HSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">📊</span>
                 <span class="truncate">HSC accounting গুরুত্বপূর্ণ সূত্র</span>
               </button>
 
               <!-- HSC Math -->
-              <button onclick="sendQuickPrompt('HSC math গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('HSC math গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">📐</span>
                 <span class="truncate">HSC math গুরুত্বপূর্ণ সূত্র</span>
               </button>
 
               <!-- SSC Physics -->
-              <button onclick="sendQuickPrompt('SSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('SSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">🧲</span>
                 <span class="truncate">SSC physics গুরুত্বপূর্ণ সূত্র</span>
               </button>
 
               <!-- SSC Accounting -->
-              <button onclick="sendQuickPrompt('SSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('SSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">📈</span>
                 <span class="truncate">SSC accounting গুরুত্বপূর্ণ সূত্র</span>
               </button>
 
               <!-- HSC ICT Guideline -->
-              <button onclick="sendQuickPrompt('HSC ICT kivabe porle valo hoy?')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('HSC ICT kivabe porle valo hoy?')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">💡</span>
                 <span class="truncate">HSC ICT কীভাবে পড়লে ভালো হয়?</span>
               </button>
 
               <!-- ICT Boolean Algebra -->
-              <button onclick="sendQuickPrompt('ICT বুলিয়ান অ্যালজেবরার শর্টকাট নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('ICT বুলিয়ান অ্যালজেবরার শর্টকাট নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">⚙️</span>
                 <span class="truncate">ICT বুলিয়ান অ্যালজেবরার শর্টকাট নিয়ম</span>
               </button>
 
               <!-- HSC English Summary -->
-              <button onclick="sendQuickPrompt('এইচএসসি ইংরেজি ১ম পত্রের সামারি লেখার নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+              <button onclick="sendQuickPrompt('এইচএসসি ইংরেজি ১ম পত্রের সামারি লেখার নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-emerald-50/80 text-slate-700 hover:text-emerald-900 border border-emerald-100 hover:border-emerald-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
                 <span class="text-sm group-hover:scale-110 transition shrink-0">✍️</span>
                 <span class="truncate">এইচএসসি ইংরেজি ১ম পত্রের সামারি লেখার নিয়ম</span>
               </button>
@@ -11942,7 +11929,7 @@ const html = `<!DOCTYPE html>
         <div class="max-w-3xl mx-auto">
           
           <!-- Image Attachment Preview Bar -->
-          <div id="chottoImagePreviewBar" class="hidden mb-2 p-2 bg-sky-50/90 rounded-2xl border border-sky-200 flex items-center justify-between">
+          <div id="chottoImagePreviewBar" class="hidden mb-2 p-2 bg-emerald-50/90 rounded-2xl border border-emerald-200 flex items-center justify-between">
             <div class="flex items-center gap-2.5 overflow-hidden">
               <img id="chottoImagePreviewThumb" src="" alt="Attached Math Problem" class="w-12 h-12 object-cover rounded-xl border border-sky-300 shadow-xs">
               <div class="text-xs truncate">
@@ -11956,10 +11943,10 @@ const html = `<!DOCTYPE html>
           </div>
 
           <!-- Main Input Pill Box -->
-          <div class="bg-white rounded-3xl border border-sky-200/90 shadow-lg shadow-sky-100/50 p-2 sm:p-2.5 flex items-center gap-2 focus-within:ring-2 focus-within:ring-sky-400 focus-within:border-sky-400 transition-all">
+          <div class="bg-white rounded-3xl border border-emerald-200 shadow-lg shadow-emerald-100/50 p-2 sm:p-2.5 flex items-center gap-2 focus-within:ring-2 focus-within:ring-emerald-400 focus-within:border-emerald-400 transition-all">
             
             <!-- Attachment Button (+) -->
-            <button onclick="document.getElementById('chottoBondhuFileInput').click()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center text-lg font-extrabold shrink-0 transition active:scale-95 border border-sky-200 cursor-pointer" title="ছবি বা স্ক্রিনশট যোগ করুন (বা Ctrl+V পেস্ট করুন)">
+            <button onclick="document.getElementById('chottoBondhuFileInput').click()" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg font-extrabold shrink-0 transition active:scale-95 border border-emerald-200 cursor-pointer" title="ছবি বা স্ক্রিনশট যোগ করুন (বা Ctrl+V পেস্ট করুন)">
               +
             </button>
             <input type="file" id="chottoBondhuFileInput" accept="image/*" class="hidden" onchange="handleChottoBondhuFileSelect(event)">
@@ -11967,10 +11954,8 @@ const html = `<!DOCTYPE html>
             <!-- Text Input Area -->
             <textarea id="chottoBondhuInput" rows="1" placeholder="Ask Chotto Bondhu - What's your problem?" class="flex-1 bg-transparent border-0 focus:outline-none focus:ring-0 text-slate-800 placeholder-slate-400 text-xs sm:text-sm py-2 px-1 resize-none max-h-32" onkeydown="handleChottoInputKeydown(event)"></textarea>
 
-            
-
             <!-- Send Button -->
-            <button onclick="sendChottoBondhuMessage()" id="btnSendChottoMessage" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-sky-500 hover:bg-sky-600 active:scale-95 text-white flex items-center justify-center shrink-0 transition-all shadow-md shadow-sky-500/30 cursor-pointer" title="পাঠান">
+            <button onclick="sendChottoBondhuMessage()" id="btnSendChottoMessage" class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center shrink-0 transition-all shadow-md shadow-emerald-600/30 cursor-pointer" title="পাঠান">
               <svg class="w-4 h-4 sm:w-5 sm:h-5 -translate-x-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
             </button>
 
@@ -12576,7 +12561,7 @@ const html = `<!DOCTYPE html>
 
       userRow.innerHTML = '<div class="max-w-[85%] sm:max-w-md">' +
         imgMarkup +
-        (text ? '<div class="bg-gradient-to-r from-sky-600 to-blue-600 text-white font-medium text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-xs shadow-md whitespace-pre-wrap">' + escapeHtml(text) + '</div>' : '') +
+        (text ? '<div class="bg-gradient-to-r from-emerald-600 to-teal-600 text-white font-medium text-xs sm:text-sm px-4 py-2.5 rounded-2xl rounded-tr-xs shadow-md whitespace-pre-wrap">' + escapeHtml(text) + '</div>' : '') +
         '<div class="text-[10px] text-slate-400 text-right mt-1">শিক্ষার্থী • ' + new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) + '</div>' +
         '</div>';
       list.appendChild(userRow);
@@ -12591,10 +12576,10 @@ const html = `<!DOCTYPE html>
       const typingRow = document.createElement('div');
       typingRow.id = typingId;
       typingRow.className = 'flex gap-3 items-start';
-      typingRow.innerHTML = '<img src="' + SAKIB_AVATAR_B64 + '" class="w-8 h-8 rounded-full object-cover border border-sky-300 shrink-0 shadow-xs" />' +
-        '<div class="bg-white border border-sky-100 rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs flex items-center gap-2">' +
-        '<span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>' +
-        '<span class="text-xs font-bold text-sky-700">ছোট্ট বন্ধু সমাধান তৈরি করছে...</span>' +
+      typingRow.innerHTML = '<img src="' + SAKIB_AVATAR_B64 + '" class="w-8 h-8 rounded-full object-cover border border-emerald-300 shrink-0 shadow-xs" />' +
+        '<div class="bg-white border border-emerald-100 rounded-2xl rounded-tl-xs px-4 py-3 shadow-xs flex items-center gap-2">' +
+        '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>' +
+        '<span class="text-xs font-bold text-emerald-700">ছোট্ট বন্ধু সমাধান তৈরি করছে...</span>' +
         '</div>';
       list.appendChild(typingRow);
       scrollChatToBottom();
@@ -12626,13 +12611,13 @@ const html = `<!DOCTYPE html>
 
       aiRow.innerHTML = '<img src="' + SAKIB_AVATAR_B64 + '" class="w-8 h-8 rounded-full object-cover border border-sky-300 shrink-0 shadow-sm mt-1" />' +
         '<div class="flex-1 max-w-[90%] sm:max-w-2xl">' +
-        '<div class="bg-white border border-sky-100 rounded-3xl rounded-tl-xs p-4 sm:p-5 shadow-sm text-slate-800 text-xs sm:text-sm leading-relaxed chotto-solution-box">' +
+        '<div class="bg-white border border-emerald-100 rounded-3xl rounded-tl-xs p-4 sm:p-5 shadow-sm text-slate-800 text-xs sm:text-sm leading-relaxed chotto-solution-box">' +
         formattedHtml +
         '</div>' +
         '<div class="flex items-center gap-3 mt-1.5 px-2 text-[11px] font-semibold text-slate-400">' +
         '<button onclick="copyChottoAiByIndex(' + msgIdx + ')" class="hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"><span>📋</span><span>কপি করুন</span></button>' +
         '<span>•</span>' +
-        '<span class="text-sky-600">ছোট্ট বন্ধু AI Verified</span>' +
+        '<span class="text-emerald-700 font-bold">ছোট্ট বন্ধু AI Verified</span>' +
         '</div>' +
         '</div>';
       list.appendChild(aiRow);
