@@ -797,20 +797,20 @@ const html = `<!DOCTYPE html>
       <!-- ⏳ EXAM COUNTDOWN TIMER (SSC-27 & HSC-27) -->
       <!-- ============================================== -->
       <div id="exam-countdown-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-6 sm:-mt-8 relative z-20">
-        <div class="bg-gradient-to-br from-[#ecfdf5] via-[#f0fdf4] to-[#f7fee7] rounded-3xl p-6 sm:p-8 text-slate-900 shadow-xl border border-emerald-200/90 relative overflow-hidden">
+        <div class="bg-gradient-to-br from-[#a7f3d0] via-[#bbf7d0] to-[#86efac] rounded-3xl p-6 sm:p-8 text-slate-900 shadow-xl border-2 border-emerald-300/90 relative overflow-hidden">
           
           <!-- Subtle Glow Highlights -->
-          <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-300/30 rounded-full blur-3xl pointer-events-none"></div>
-          <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-teal-300/25 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-emerald-400/30 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-teal-400/25 rounded-full blur-3xl pointer-events-none"></div>
 
           <!-- Section Header (Clean: No top pill badge) -->
-          <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-5 border-b border-emerald-200/80">
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-3 pb-5 border-b border-emerald-300/70">
             <div>
-              <h2 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-slate-900">
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-emerald-950">
                 তোমার স্বপ্নপূরণের কাউন্টডাউন শুরু!
               </h2>
             </div>
-            <p class="text-xs sm:text-sm text-slate-600 max-w-md font-medium leading-relaxed">
+            <p class="text-xs sm:text-sm text-emerald-950/80 max-w-md font-bold leading-relaxed">
               প্রতিটি সেকেন্ড কাজে লাগাও। ইনসাইট একাডেমিয়ার গোছানো প্রস্তুতিতে এগিয়ে থাকো অন্যদের চেয়ে।
             </p>
           </div>
