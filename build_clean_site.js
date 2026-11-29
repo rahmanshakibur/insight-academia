@@ -9072,6 +9072,22 @@ const html = `<!DOCTYPE html>
           }
         }, 350);
       }
+
+      if (searchParams.get('preview_video')) {
+        setTimeout(() => {
+          const modal = document.getElementById('classVideoModal');
+          const box = document.getElementById('classVideoModalBox');
+          if (modal && box) {
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+            const el = document.getElementById('watermarkUserEmail');
+            if (el) el.innerText = 'raselvai@gmail.com';
+            const iframe = document.getElementById('classVideoIframe');
+            if (iframe) iframe.src = 'https://www.youtube-nocookie.com/embed/aikyIPqxKFM?autoplay=1&rel=0';
+          }
+        }, 400);
+      }
     });
 
     window.addEventListener('popstate', (e) => {
