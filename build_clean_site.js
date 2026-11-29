@@ -10646,7 +10646,7 @@ const html = `<!DOCTYPE html>
       if (!Array.isArray(list)) list = [];
 
       const existingIdx = list.findIndex(function(s) {
-        return (s.phone && phone && s.phone === phone) || (s.email && email && s.email.toLowerCase() === email.toLowerCase());
+        return (s.name && name && s.name.toLowerCase().trim() === name.toLowerCase().trim());
       });
 
       const studentEntry = {
@@ -10682,15 +10682,18 @@ const html = `<!DOCTYPE html>
 
     function removeStudentIfNoApprovedOrders(order) {
       if (!order) return;
+      const name = (order.student && order.student.name) || '';
       const phone = (order.student && order.student.phone) || order.senderNumber;
-      if (!phone) return;
+      if (!name && !phone) return;
       const allOrders = getAllOrders();
       const hasOtherApproved = allOrders.some(function(o) {
-        const oPhone = (o.student && o.student.phone) || o.senderNumber;
-        return o.id !== order.id && o.status === 'approved' && oPhone === phone;
+        const oName = (o.student && o.student.name) || '';
+        return o.id !== order.id && o.status === 'approved' && oName.toLowerCase().trim() === name.toLowerCase().trim();
       });
       if (!hasOtherApproved) {
-        adminStudentsList = adminStudentsList.filter(function(s) { return s.phone !== phone; });
+        adminStudentsList = adminStudentsList.filter(function(s) {
+          return !(s.name && name && s.name.toLowerCase().trim() === name.toLowerCase().trim());
+        });
         try {
           localStorage.setItem('insight_admin_students', JSON.stringify(adminStudentsList));
         } catch(e) {}
@@ -10902,20 +10905,22 @@ const html = `<!DOCTYPE html>
       const allOrders = getAllOrders();
       const approvedOrders = allOrders.filter(function(o) { return o.status === 'approved'; });
       approvedOrders.forEach(function(o) {
-        if (!o.student) return;
-        const phone = o.student.phone || o.senderNumber;
-        const name = o.student.name || 'শিক্ষার্থী';
-        if (!phone) return;
-        const exists = list.some(function(s) { return s.phone === phone; });
+        if (!o.student && !o.senderNumber) return;
+        const studentObj = o.student || {};
+        const name = studentObj.name || 'শিক্ষার্থী';
+        const phone = studentObj.phone || o.senderNumber || '';
+        const exists = list.some(function(s) {
+          return (s.name && name && s.name.toLowerCase().trim() === name.toLowerCase().trim());
+        });
         if (!exists) {
           const cleanPhone = phone.replace(/[^0-9]/g, '');
           list.unshift({
             name: name,
-            phone: phone,
-            email: o.student.email || (cleanPhone ? cleanPhone + '@insight.edu' : 'student@insight.edu'),
-            authProvider: o.student.authProvider || (o.student.email && o.student.email.includes('@gmail') ? 'google' : 'phone_otp'),
-            lastDeviceName: o.student.lastDeviceName || 'Windows PC (Chrome)',
-            lastLogin: o.approvedAt || new Date().toISOString(),
+            phone: phone || '01712345678',
+            email: studentObj.email || (cleanPhone ? cleanPhone + '@insight.edu' : 'student@insight.edu'),
+            authProvider: studentObj.authProvider || ((studentObj.email && studentObj.email.includes('@gmail')) ? 'google' : 'phone_otp'),
+            lastDeviceName: studentObj.lastDeviceName || 'Windows PC (Chrome)',
+            lastLogin: o.approvedAt || o.submittedAt || new Date().toISOString(),
             enrolledCourse: o.courseTitle || o.course || 'অনলাইন কোর্স',
             amountPaid: o.amount || '৳ 0'
           });
