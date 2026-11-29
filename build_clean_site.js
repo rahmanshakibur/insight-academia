@@ -11585,12 +11585,12 @@ const html = `<!DOCTYPE html>
     </div>
 
     <!-- Left Sidebar (Gemini Style) -->
-    <div id="chottoBondhuSidebar" class="hidden md:flex flex-col justify-between w-72 lg:w-80 bg-white border-r border-sky-100 p-4 shrink-0 transition-transform z-40">
+    <div id="chottoBondhuSidebar" class="hidden md:flex flex-col justify-between w-72 lg:w-80 h-full bg-white border-r border-sky-100 p-4 shrink-0 transition-transform z-40">
       
-      <!-- Top: Brand & New Chat Button -->
-      <div>
+      <!-- Top: Brand, New Chat Button & Chat History -->
+      <div class="flex-1 flex flex-col min-h-0 overflow-hidden">
         <!-- Brand Header -->
-        <div class="flex items-center justify-between pb-4 border-b border-slate-100">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-xl p-0.5 bg-gradient-to-tr from-sky-400 to-purple-500 overflow-hidden flex items-center justify-center shrink-0 shadow-sm">
               <img src="${sakibCartoonB64}" alt="ছোট্ট বন্ধু" class="w-full h-full rounded-[10px] object-cover" />
@@ -11600,30 +11600,29 @@ const html = `<!DOCTYPE html>
               <p class="text-[11px] font-medium text-sky-600">ইনসাইট একাডেমিয়া AI সলভার</p>
             </div>
           </div>
-          
         </div>
 
         <!-- New Chat Button -->
-        <button onclick="createNewChatSession()" class="mt-4 w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-98 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="createNewChatSession()" class="mt-3 w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-98 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer shrink-0">
           <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
           <span>+ New Chat</span>
         </button>
 
         <!-- Dynamic Chat History (User Requirement: History List) -->
-        <div class="mt-4 flex flex-col flex-1 overflow-hidden">
-          <div class="flex items-center justify-between px-1 mb-2">
+        <div class="mt-4 flex-1 flex flex-col min-h-0 overflow-hidden">
+          <div class="flex items-center justify-between px-1 mb-2 shrink-0">
             <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">পূর্ববর্তী চ্যাট হিস্ট্রি</span>
             <button onclick="clearAllChatHistory()" title="সব চ্যাট মুছুন" class="text-[10px] text-slate-400 hover:text-red-500 transition cursor-pointer">সব মুছুন</button>
           </div>
-          <div id="chottoBondhuHistoryList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 max-h-[calc(100vh-280px)] custom-scrollbar">
+          <div id="chottoBondhuHistoryList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 custom-scrollbar">
             <!-- Dynamically populated history sessions -->
           </div>
         </div>
 
-        </div>
+      </div>
 
       <!-- Bottom: System Status, Settings & Return Button -->
-      <div class="pt-4 border-t border-slate-100 space-y-2">
+      <div class="pt-3 border-t border-slate-100 space-y-2 shrink-0">
         <div class="flex items-center justify-end px-1 text-[11px] font-semibold text-slate-500">
           <button onclick="openChottoBondhuSettings()" class="text-slate-400 hover:text-sky-600 hover:underline cursor-pointer flex items-center gap-1">
             <span>⚙️</span>
@@ -11780,13 +11779,14 @@ const html = `<!DOCTYPE html>
   <script>
     // State management for Chotto Bondhu
     let currentChottoImage = null;
-    let chottoVoiceEnabled = true;
+    let chottoVoiceEnabled = false; // Voice completely muted per user preference
     let chottoEntranceTimer = null;
     const SAKIB_AVATAR_B64 = '${sakibCartoonB64}';
     let chottoConversation = [];
 
     // Open Entrance with 3D Door Animation (Window stays open until user clicks Enter)
     function openChottoBondhuWithDoorAnimation() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const entranceModal = document.getElementById('chottoBondhuEntranceModal');
       const portal = document.getElementById('doorPortalContainer');
       if (!entranceModal || !portal) return;
@@ -11807,6 +11807,7 @@ const html = `<!DOCTYPE html>
 
       // Door stays open! No automatic transition timer.
       clearTimeout(chottoEntranceTimer);
+      renderChatHistoryList();
     }
 
     function handleDoorModalKeydown(e) {
@@ -11822,12 +11823,14 @@ const html = `<!DOCTYPE html>
 
     function closeChottoBondhuEntrance() {
       clearTimeout(chottoEntranceTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const entranceModal = document.getElementById('chottoBondhuEntranceModal');
       if (entranceModal) entranceModal.classList.add('hidden');
     }
 
     function enterChottoBondhuStudioImmediately() {
       clearTimeout(chottoEntranceTimer);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const entranceModal = document.getElementById('chottoBondhuEntranceModal');
       const studioModal = document.getElementById('chottoBondhuStudioModal');
       
@@ -11835,6 +11838,7 @@ const html = `<!DOCTYPE html>
       if (studioModal) {
         studioModal.classList.remove('hidden');
         document.body.style.overflow = 'hidden';
+        renderChatHistoryList();
         setTimeout(() => {
           document.getElementById('chottoBondhuInput')?.focus();
         }, 100);
@@ -11842,6 +11846,7 @@ const html = `<!DOCTYPE html>
     }
 
     function closeChottoBondhuStudio() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const studioModal = document.getElementById('chottoBondhuStudioModal');
       if (studioModal) {
         studioModal.classList.add('hidden');
@@ -11859,34 +11864,10 @@ const html = `<!DOCTYPE html>
       sidebar.classList.toggle('shadow-2xl');
     }
 
-    // Audio Chime / Voice Greeting
+    // Audio Chime / Voice Greeting (Completely silenced per user request)
     function playDoorGreetingAudio() {
-      try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
-        osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
-        osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
-        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.5);
-      } catch (e) {
-        // AudioContext disabled or restricted
-      }
-
-      // Voice read greeting if enabled
-      if (chottoVoiceEnabled && 'speechSynthesis' in window) {
-        setTimeout(() => {
-          const utter = new SpeechSynthesisUtterance('আপনি কি প্রবলেম ফেস করছেন? তাহলে এন্টার করুন ছোট্ট বন্ধুর দুনিয়ায়!');
-          utter.lang = 'bn-BD';
-          utter.rate = 1.05;
-          window.speechSynthesis.speak(utter);
-        }, 400);
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
       }
     }
 
@@ -12025,7 +12006,23 @@ const html = `<!DOCTYPE html>
       try {
         localStorage.setItem('ia_chotto_sessions', JSON.stringify(sessions));
       } catch (e) {
-        console.warn('Failed to save chat sessions to localStorage:', e);
+        console.warn('Failed to save chat sessions to localStorage, pruning image payloads:', e);
+        try {
+          const pruned = sessions.map(s => ({
+            id: s.id,
+            title: s.title,
+            createdAt: s.createdAt,
+            messages: (s.messages || []).map(m => ({
+              role: m.role,
+              text: m.text,
+              time: m.time,
+              image: m.image ? (m.image.startsWith('data:') ? '[ছবি]' : m.image) : null
+            }))
+          }));
+          localStorage.setItem('ia_chotto_sessions', JSON.stringify(pruned.slice(0, 40)));
+        } catch (e2) {
+          console.error('Final fallback saving sessions failed:', e2);
+        }
       }
     }
 
@@ -12034,21 +12031,33 @@ const html = `<!DOCTYPE html>
       if (!listEl) return;
       const sessions = getStoredChatSessions();
       if (sessions.length === 0) {
-        listEl.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-4 italic">কোনো পূর্ববর্তী চ্যাট নেই</div>';
+        listEl.innerHTML = '<div class="text-[12px] text-slate-400 text-center py-8 italic flex flex-col items-center gap-1.5">' +
+          '<span class="text-xl text-slate-300">💬</span>' +
+          '<span>কোনো পূর্ববর্তী চ্যাট নেই</span>' +
+          '<span class="text-[10px] text-slate-400">নতুন প্রশ্ন করলে এখানে জমা হবে</span>' +
+        '</div>';
         return;
       }
       listEl.innerHTML = sessions.map(s => {
         const isActive = s.id === activeChatSessionId;
         const activeClass = isActive
-          ? 'bg-sky-100 text-sky-800 font-bold border-sky-300'
-          : 'bg-slate-50 hover:bg-sky-50/70 text-slate-700 border-slate-100';
-        const safeTitle = (s.title || 'নতুন চ্যাট').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return '<div class="group flex items-center justify-between p-2 rounded-xl text-xs border transition cursor-pointer ' + activeClass + '" data-session-id="' + s.id + '" onclick="loadChatSession(this.dataset.sessionId)">' +
-          '<div class="flex items-center gap-2 truncate pr-1">' +
-            '<span class="text-sky-500 shrink-0">💬</span>' +
-            '<span class="truncate">' + safeTitle + '</span>' +
+          ? 'bg-sky-50 text-sky-900 font-semibold border-sky-300 shadow-xs ring-1 ring-sky-200'
+          : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200/80';
+        const rawTitle = s.title || 'নতুন চ্যাট';
+        const safeTitle = rawTitle.replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const msgCount = (s.messages || []).length;
+        const timeStr = s.createdAt ? new Date(s.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' }) : '';
+        return '<div class="group flex items-center justify-between p-2.5 rounded-xl text-xs border transition cursor-pointer ' + activeClass + '" data-session-id="' + s.id + '" onclick="loadChatSession(this.dataset.sessionId)">' +
+          '<div class="flex items-center gap-2 truncate pr-1 flex-1">' +
+            '<span class="text-sky-500 shrink-0 text-sm">💬</span>' +
+            '<div class="flex flex-col truncate">' +
+              '<span class="truncate font-medium">' + safeTitle + '</span>' +
+              '<span class="text-[10px] text-slate-400">' + (timeStr ? timeStr + ' • ' : '') + msgCount + ' টি বার্তা</span>' +
+            '</div>' +
           '</div>' +
-          '<button data-del-id="' + s.id + '" onclick="event.stopPropagation(); deleteChatSession(this.dataset.delId)" class="opacity-0 group-hover:opacity-100 hover:text-red-500 p-0.5 text-slate-400 transition" title="মুছুন">×</button>' +
+          '<button data-del-id="' + s.id + '" onclick="event.stopPropagation(); deleteChatSession(this.dataset.delId)" class="opacity-0 group-hover:opacity-100 hover:text-red-500 hover:bg-red-50 rounded-md p-1 text-slate-400 transition shrink-0" title="মুছুন">' +
+            '<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>' +
+          '</button>' +
         '</div>';
       }).join('');
     }
@@ -12057,9 +12066,16 @@ const html = `<!DOCTYPE html>
       activeChatSessionId = null;
       resetChottoBondhuChat();
       renderChatHistoryList();
+      if (window.innerWidth < 768) {
+        const sidebar = document.getElementById('chottoBondhuSidebar');
+        if (sidebar && !sidebar.classList.contains('hidden')) {
+          toggleChottoBondhuSidebar();
+        }
+      }
     }
 
     function loadChatSession(sessionId) {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const sessions = getStoredChatSessions();
       const target = sessions.find(s => s.id === sessionId);
       if (!target) return;
@@ -12072,11 +12088,17 @@ const html = `<!DOCTYPE html>
         list.innerHTML = '';
         chottoConversation.forEach(msg => {
           if (msg.role === 'user') {
-            appendUserMessageToUI(msg.text, msg.image ? { dataUrl: msg.image } : null);
+            appendUserMessageToUI(msg.text, (msg.image && msg.image.startsWith('data:')) ? { dataUrl: msg.image } : null);
           } else if (msg.role === 'ai') {
             appendAiMessageToUI(msg.text);
           }
         });
+      }
+      if (window.innerWidth < 768) {
+        const sidebar = document.getElementById('chottoBondhuSidebar');
+        if (sidebar && !sidebar.classList.contains('hidden')) {
+          toggleChottoBondhuSidebar();
+        }
       }
       renderChatHistoryList();
     }
@@ -12103,7 +12125,8 @@ const html = `<!DOCTYPE html>
       let sessions = getStoredChatSessions();
       if (!activeChatSessionId) {
         activeChatSessionId = 'chat_' + Date.now();
-        const titleText = (text || 'ছবি প্রশ্ন').substring(0, 32) + (text && text.length > 32 ? '...' : '');
+        const rawTitle = (text || 'ছবি প্রশ্ন').trim();
+        const titleText = rawTitle.substring(0, 28) + (rawTitle.length > 28 ? '...' : '');
         sessions.unshift({
           id: activeChatSessionId,
           title: titleText,
@@ -12116,7 +12139,7 @@ const html = `<!DOCTYPE html>
         current.messages.push({
           role: role,
           text: text,
-          image: imageObj ? imageObj.dataUrl : null,
+          image: imageObj ? (imageObj.dataUrl && imageObj.dataUrl.length < 50000 ? imageObj.dataUrl : '[ছবি]') : null,
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
         });
         saveChatSessions(sessions);
@@ -12159,6 +12182,7 @@ const html = `<!DOCTYPE html>
 
     // Message Sending & AI Solver Engine
     async function sendChottoBondhuMessage() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       const input = document.getElementById('chottoBondhuInput');
       const text = input ? input.value.trim() : '';
       const imageObj = currentChottoImage;
@@ -12291,6 +12315,9 @@ const html = `<!DOCTYPE html>
     let chottoAiMessagesStore = [];
 
     function appendAiMessageToUI(aiText) {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       const list = document.getElementById('chottoBondhuMessagesList');
       if (!list) return;
 
@@ -12309,18 +12336,13 @@ const html = `<!DOCTYPE html>
         '</div>' +
         '<div class="flex items-center gap-3 mt-1.5 px-2 text-[11px] font-semibold text-slate-400">' +
         '<button onclick="copyChottoAiByIndex(' + msgIdx + ')" class="hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"><span>📋</span><span>কপি করুন</span></button>' +
-        '<button onclick="speakChottoAiByIndex(' + msgIdx + ')" class="hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"><span>🔊</span><span>বাংলায় শুনুন</span></button>' +
         '<span>•</span>' +
         '<span class="text-sky-600">ছোট্ট বন্ধু AI Verified</span>' +
         '</div>' +
         '</div>';
       list.appendChild(aiRow);
       scrollChatToBottom();
-
-      // Read aloud automatically if voice toggle is enabled
-      if (chottoVoiceEnabled) {
-        speakChottoBondhuText(aiText);
-      }
+      // Auto voice output completely disabled per user preference
     }
 
     function copyChottoAiByIndex(idx) {
