@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    { "source": "/courses", "destination": "/index.html" },
+    { "source": "/teachers", "destination": "/index.html" },
+    { "source": "/ebooks", "destination": "/index.html" },
+    { "source": "/classroom", "destination": "/index.html" },
+    { "source": "/offline", "destination": "/index.html" },
+    { "source": "/ai-studio", "destination": "/index.html" },
+    { "source": "/login", "destination": "/index.html" },
+    { "source": "/course-ei", "destination": "/index.html" },
+    { "source": "/course-ssc-math", "destination": "/index.html" },
+    { "source": "/course-ssc-english", "destination": "/index.html" }
+  ]
+}

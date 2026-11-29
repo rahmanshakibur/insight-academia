@@ -9,9 +9,13 @@
 !sitemap.xml
 !robots.txt
 !server.js
+!vercel.json
 !build_clean_site.js
 !favicon.png
 !favicon.ico
+!apple-touch-icon.png
+!icon-192.png
+!icon-512.png
 !sakib_cartoon_base64.txt
 !sakib_waving_door_base64.txt
 !sakib_cartoon_user_512.jpg

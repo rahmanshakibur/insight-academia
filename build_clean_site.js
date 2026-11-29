@@ -50,10 +50,12 @@ const html = `<!DOCTYPE html>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- Favicon (Official Insight Academia Book & IA Brand Icon) -->
-  <link rel="icon" type="image/png" href="data:image/png;base64,${faviconB64}">
-  <link rel="shortcut icon" type="image/png" href="data:image/png;base64,${faviconB64}">
-  <link rel="apple-touch-icon" href="data:image/png;base64,${faviconB64}">
+  <!-- Favicon (Official Insight Academia Book & IA Brand Icon - Optimized for Google Search) -->
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 
   <!-- Primary SEO Meta Tags -->
   <title>Insight Academia | ইনসাইট একাডেমিয়া - সহজ শেখা, সেরা প্রস্তুতি</title>
@@ -167,8 +169,10 @@ const html = `<!DOCTYPE html>
       {
         "@type": "WebSite",
         "@id": "https://insight-academia-alpha.vercel.app/#website",
-        "url": "https://insight-academia-alpha.vercel.app",
+        "url": "https://insight-academia-alpha.vercel.app/",
         "name": "Insight Academia",
+        "alternateName": ["ইনসাইট একাডেমিয়া", "InsightAcademia", "Insight Academia BD"],
+        "description": "সহজ শেখা, সেরা প্রস্তুতি - এসএসসি ও এইচএসসি পূর্ণাঙ্গ প্রস্তুতি প্ল্যাটফর্ম।",
         "publisher": {
           "@id": "https://insight-academia-alpha.vercel.app/#organization"
         },
@@ -183,23 +187,39 @@ const html = `<!DOCTYPE html>
         "hasPart": [
           {
             "@type": "WebPage",
-            "name": "কোর্স ও ব্যাচসমূহ",
-            "url": "https://insight-academia-alpha.vercel.app/#courses"
+            "name": "All Courses (সকল কোর্স)",
+            "description": "এসএসসি ও এইচএসসি স্পেশাল কোর্স ও ব্যাচসমূহ",
+            "url": "https://insight-academia-alpha.vercel.app/courses"
           },
           {
             "@type": "WebPage",
-            "name": "শিক্ষক প্যানেল",
-            "url": "https://insight-academia-alpha.vercel.app/#teachers"
+            "name": "Teachers (শিক্ষক প্যানেল)",
+            "description": "ইনসাইট একাডেমিয়ার অভিজ্ঞ মেন্টর ও শিক্ষক প্যানেল",
+            "url": "https://insight-academia-alpha.vercel.app/teachers"
           },
           {
             "@type": "WebPage",
-            "name": "ই-বুক ও লাইব্রেরি",
-            "url": "https://insight-academia-alpha.vercel.app/#ebooks"
+            "name": "E-Books (ই-বুক লাইব্রেরি)",
+            "description": "ফ্রি এবং প্রিমিয়াম শিক্ষামূলক ই-বুক ও লেকচার শিট",
+            "url": "https://insight-academia-alpha.vercel.app/ebooks"
           },
           {
             "@type": "WebPage",
-            "name": "আমাদের সম্পর্কে",
-            "url": "https://insight-academia-alpha.vercel.app/#about-section"
+            "name": "Chotto Bondhu AI (ছোট্ট বন্ধু AI)",
+            "description": "শিক্ষার্থীদের তাৎক্ষণিক সমাধান ও ২৪/৭ এআই মেন্টর",
+            "url": "https://insight-academia-alpha.vercel.app/ai-studio"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Offline Campus (অফলাইন শাখা)",
+            "description": "ইনসাইট একাডেমিয়ার ক্লাসরুম ও ক্যাম্পাস",
+            "url": "https://insight-academia-alpha.vercel.app/classroom"
+          },
+          {
+            "@type": "WebPage",
+            "name": "Student Login (শিক্ষার্থী পোর্টাল)",
+            "description": "শিক্ষার্থী ক্লাসরুম লগইন",
+            "url": "https://insight-academia-alpha.vercel.app/login"
           }
         ]
       }
@@ -6972,6 +6992,14 @@ const html = `<!DOCTYPE html>
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
+      // Update clean URL for Googlebot and browser history
+      if (window.history && window.history.pushState) {
+        const newPath = pageId === 'home' ? '/' : '/' + pageId;
+        if (window.location.pathname !== newPath) {
+          window.history.pushState({ pageId: pageId }, '', newPath);
+        }
+      }
+
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.className = 'nav-btn px-4 py-2 rounded-xl text-slate-600 hover:text-blue-600 transition-all';
       });
@@ -8864,11 +8892,33 @@ const html = `<!DOCTYPE html>
     window.addEventListener('DOMContentLoaded', () => {
       if (currentUser) updateNavUser(currentUser);
       startAboutCarousel();
-      const hash = window.location.hash.replace('#', '');
-      if (hash && document.getElementById('page-' + hash)) {
+
+      // Support clean pathnames (e.g. /courses, /teachers, /ai-studio) as well as legacy hashes (#courses)
+      const pathname = window.location.pathname.split('/').filter(Boolean).join('/').toLowerCase();
+      const hash = window.location.hash.replace('#', '').toLowerCase();
+
+      if (pathname === 'ai-studio') {
+        navigateTo('home');
+        if (typeof openChottoBondhuWithDoorAnimation === 'function') {
+          setTimeout(openChottoBondhuWithDoorAnimation, 300);
+        }
+      } else if (pathname === 'offline') {
+        navigateTo('classroom');
+      } else if (pathname && document.getElementById('page-' + pathname)) {
+        navigateTo(pathname);
+      } else if (hash && document.getElementById('page-' + hash)) {
         navigateTo(hash);
       } else {
         navigateTo('home');
+      }
+    });
+
+    window.addEventListener('popstate', (e) => {
+      const pageId = (e.state && e.state.pageId) || window.location.pathname.split('/').filter(Boolean).join('/') || 'home';
+      if (document.getElementById('page-' + pageId)) {
+        const pages = document.querySelectorAll('.page-section');
+        pages.forEach(p => p.classList.remove('active'));
+        document.getElementById('page-' + pageId).classList.add('active');
       }
     });
 
