@@ -9059,6 +9059,19 @@ const html = `<!DOCTYPE html>
       } else {
         navigateTo('home');
       }
+
+      const searchParams = new URLSearchParams(window.location.search);
+      const adminParam = searchParams.get('admin');
+      if (adminParam) {
+        setTimeout(() => {
+          if (typeof showRealAdminPanel === 'function') {
+            showRealAdminPanel();
+            if (typeof switchAdminTab === 'function') {
+              switchAdminTab(adminParam === 'students' ? 'students' : adminParam);
+            }
+          }
+        }, 350);
+      }
     });
 
     window.addEventListener('popstate', (e) => {
