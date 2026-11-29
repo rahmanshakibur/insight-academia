@@ -794,6 +794,132 @@ const html = `<!DOCTYPE html>
       </div>
 
       <!-- ============================================== -->
+      <!-- ⏳ EXAM COUNTDOWN TIMER (SSC-27 & HSC-27) -->
+      <!-- ============================================== -->
+      <div id="exam-countdown-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 -mt-6 sm:-mt-8 relative z-20">
+        <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-indigo-800/40 relative overflow-hidden">
+          
+          <!-- Subtle Glow Background Elements -->
+          <div class="absolute -right-20 -top-20 w-64 h-64 bg-sky-500/20 rounded-full blur-3xl pointer-events-none"></div>
+          <div class="absolute -left-20 -bottom-20 w-64 h-64 bg-indigo-500/20 rounded-full blur-3xl pointer-events-none"></div>
+
+          <!-- Section Header -->
+          <div class="relative z-10 flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-indigo-800/50">
+            <div>
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold mb-2">
+                <span>⏳</span>
+                <span>পরীক্ষার দিন গণনা • Exam Countdown</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-tight text-white flex items-center gap-2">
+                <span>তোমার স্বপ্নপূরণের কাউন্টডাউন শুরু!</span>
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-indigo-200/80 max-w-md font-medium leading-relaxed">
+              প্রতিটি সেকেন্ড কাজে লাগাও। ইনসাইট একাডেমিয়ার গোছানো প্রস্তুতিতে এগিয়ে থাকো অন্যদের চেয়ে।
+            </p>
+          </div>
+
+          <!-- Dual Countdowns Grid: SSC-27 & HSC-27 -->
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+            
+            <!-- SSC 2027 Countdown Card -->
+            <div class="bg-white/5 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/10 hover:border-sky-400/50 transition-all flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-black text-sm">🎓</span>
+                    <div>
+                      <h3 class="font-extrabold text-base sm:text-lg text-white">SSC-27 ব্যাচ</h3>
+                      <p class="text-[11px] text-sky-300/80 font-medium">সম্ভাব্য তারিখ: ১৫ ফেব্রুয়ারি ২০২৭</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold border border-sky-400/30">
+                    SSC 2027
+                  </span>
+                </div>
+
+                <!-- Digits Row -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center my-4">
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="ssc27Days" class="text-2xl sm:text-3xl font-black text-sky-400 font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">দিন</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="ssc27Hours" class="text-2xl sm:text-3xl font-black text-white font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">ঘণ্টা</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="ssc27Mins" class="text-2xl sm:text-3xl font-black text-white font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">মিনিট</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="ssc27Secs" class="text-2xl sm:text-3xl font-black text-amber-400 font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">সেকেন্ড</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-2 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-medium">টার্গেট: জিপিএ-৫ ও সেরা কলেজ</span>
+                <button onclick="navigateTo('courses')" class="text-sky-300 hover:text-white font-bold transition flex items-center gap-1 cursor-pointer">
+                  <span>SSC কোর্সসমূহ</span>
+                  <span>➔</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- HSC 2027 Countdown Card -->
+            <div class="bg-white/5 backdrop-blur-md rounded-2xl p-5 sm:p-6 border border-white/10 hover:border-emerald-400/50 transition-all flex flex-col justify-between group">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-black text-sm">🏆</span>
+                    <div>
+                      <h3 class="font-extrabold text-base sm:text-lg text-white">HSC-27 ব্যাচ</h3>
+                      <p class="text-[11px] text-emerald-300/80 font-medium">সম্ভাব্য তারিখ: ১৫ জুন ২০২৭</p>
+                    </div>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                    HSC 2027
+                  </span>
+                </div>
+
+                <!-- Digits Row -->
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center my-4">
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="hsc27Days" class="text-2xl sm:text-3xl font-black text-emerald-400 font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">দিন</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="hsc27Hours" class="text-2xl sm:text-3xl font-black text-white font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">ঘণ্টা</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="hsc27Mins" class="text-2xl sm:text-3xl font-black text-white font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">মিনিট</div>
+                  </div>
+                  <div class="bg-black/30 rounded-xl p-2.5 sm:p-3 border border-white/5">
+                    <div id="hsc27Secs" class="text-2xl sm:text-3xl font-black text-amber-400 font-mono">00</div>
+                    <div class="text-[10px] text-slate-400 uppercase font-bold tracking-wider mt-0.5">সেকেন্ড</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-2 pt-3 border-t border-white/10 flex items-center justify-between text-xs">
+                <span class="text-slate-300 font-medium">টার্গেট: বুয়েট, মেডিকেল ও ভার্সিটি</span>
+                <button onclick="navigateTo('courses')" class="text-emerald-300 hover:text-white font-bold transition flex items-center gap-1 cursor-pointer">
+                  <span>HSC কোর্সসমূহ</span>
+                  <span>➔</span>
+                </button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ============================================== -->
       <!-- 🎁 FREE COURSES SECTION (Free Class দেখে যাচাই করো) -->
       <!-- ============================================== -->
       <div id="free-courses-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
@@ -3262,7 +3388,7 @@ const html = `<!DOCTYPE html>
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="lblSalesTitle">This Month Sales</span>
                   <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center text-lg">🛒</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valSales">128</div>
+                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valSales">0</div>
               </div>
 
               <!-- 2. This Month Earning -->
@@ -3271,7 +3397,7 @@ const html = `<!DOCTYPE html>
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="lblEarningTitle">This Month Earning</span>
                   <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg">৳</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valEarning">৳ 38,400</div>
+                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valEarning">৳ 0</div>
               </div>
 
               <!-- 3. Total Earning -->
@@ -3280,7 +3406,7 @@ const html = `<!DOCTYPE html>
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Earning</span>
                   <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-lg">💰</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valTotalEarning">৳ 194,600</div>
+                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valTotalEarning">৳ 0</div>
               </div>
 
               <!-- 4. This Month Visitors -->
@@ -3289,7 +3415,7 @@ const html = `<!DOCTYPE html>
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider" id="lblVisitorsTitle">This Month Visitors</span>
                   <div class="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center text-lg">👥</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valVisitors">14,212</div>
+                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valVisitors">0</div>
               </div>
 
               <!-- 5. Total Visitors -->
@@ -3298,7 +3424,7 @@ const html = `<!DOCTYPE html>
                   <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Visitors</span>
                   <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-lg">🌐</div>
                 </div>
-                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valTotalVisitors">68,540</div>
+                <div class="text-2xl sm:text-3xl font-black text-slate-900 font-mono" id="valTotalVisitors">0</div>
               </div>
 
               <!-- 6. Visitor Location (User requested removal of WHICH AREA) -->
@@ -8874,6 +9000,49 @@ const html = `<!DOCTYPE html>
       showAboutSlide(idx);
     }
 
+    // -------------------------------------------------------------
+    // EXAM COUNTDOWN TIMERS (SSC-27 & HSC-27)
+    // -------------------------------------------------------------
+    function updateExamCountdowns() {
+      const now = Date.now();
+      const sscDate = new Date('2027-02-15T10:00:00+06:00').getTime();
+      const hscDate = new Date('2027-06-15T10:00:00+06:00').getTime();
+
+      // SSC-27 calculation
+      const sscDiff = Math.max(0, sscDate - now);
+      const sscDays = Math.floor(sscDiff / (1000 * 60 * 60 * 24));
+      const sscHours = Math.floor((sscDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const sscMins = Math.floor((sscDiff % (1000 * 60 * 60)) / (1000 * 60));
+      const sscSecs = Math.floor((sscDiff % (1000 * 60)) / 1000);
+
+      const elSscDays = document.getElementById('ssc27Days');
+      const elSscHours = document.getElementById('ssc27Hours');
+      const elSscMins = document.getElementById('ssc27Mins');
+      const elSscSecs = document.getElementById('ssc27Secs');
+
+      if (elSscDays) elSscDays.innerText = String(sscDays).padStart(2, '0');
+      if (elSscHours) elSscHours.innerText = String(sscHours).padStart(2, '0');
+      if (elSscMins) elSscMins.innerText = String(sscMins).padStart(2, '0');
+      if (elSscSecs) elSscSecs.innerText = String(sscSecs).padStart(2, '0');
+
+      // HSC-27 calculation
+      const hscDiff = Math.max(0, hscDate - now);
+      const hscDays = Math.floor(hscDiff / (1000 * 60 * 60 * 24));
+      const hscHours = Math.floor((hscDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const hscMins = Math.floor((hscDiff % (1000 * 60 * 60)) / (1000 * 60));
+      const hscSecs = Math.floor((hscDiff % (1000 * 60)) / 1000);
+
+      const elHscDays = document.getElementById('hsc27Days');
+      const elHscHours = document.getElementById('hsc27Hours');
+      const elHscMins = document.getElementById('hsc27Mins');
+      const elHscSecs = document.getElementById('hsc27Secs');
+
+      if (elHscDays) elHscDays.innerText = String(hscDays).padStart(2, '0');
+      if (elHscHours) elHscHours.innerText = String(hscHours).padStart(2, '0');
+      if (elHscMins) elHscMins.innerText = String(hscMins).padStart(2, '0');
+      if (elHscSecs) elHscSecs.innerText = String(hscSecs).padStart(2, '0');
+    }
+
     function startAboutCarousel() {
       if (aboutSlideTimer) clearInterval(aboutSlideTimer);
       aboutSlideTimer = setInterval(() => {
@@ -8890,6 +9059,8 @@ const html = `<!DOCTYPE html>
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      updateExamCountdowns();
+      setInterval(updateExamCountdowns, 1000);
       renderChatHistoryList();
       if (currentUser) updateNavUser(currentUser);
       startAboutCarousel();
@@ -10398,64 +10569,12 @@ const html = `<!DOCTYPE html>
         orders = JSON.parse(localStorage.getItem('insight_all_orders') || '[]');
       } catch(e) {}
 
-      if (!orders || orders.length === 0) {
-        orders = [
-          {
-            id: 'ORD-251744',
-            course: 'ssc_english',
-            courseTitle: 'SSC-27 English Suggestion Course (English)',
-            method: 'bkash',
-            amount: '৳ 299',
-            senderNumber: '01712345678',
-            trxId: 'BLA552233',
-            student: { name: 'Rakib Hasan', phone: '01712345678', college: 'Dhaka Residential Model College' },
-            status: 'pending',
-            submittedAt: 'Nov 20, 2026, 08:09 PM',
-            timestamp: Date.now() - 3600000
-          },
-          {
-            id: 'ORD-199707',
-            course: 'ssc_english',
-            courseTitle: 'SSC-27 English Suggestion Course (English)',
-            method: 'bkash',
-            amount: '৳ 299',
-            senderNumber: '01912345678',
-            trxId: 'BLA892144',
-            student: { name: 'Sadia Islam', phone: '01912345678', college: 'Viqarunnisa Noon School & College' },
-            status: 'approved',
-            submittedAt: 'Nov 20, 2026, 06:15 PM',
-            approvedAt: 'Nov 20, 2026, 06:30 PM',
-            timestamp: Date.now() - 7200000
-          },
-          {
-            id: 'ORD-448201',
-            course: 'ssc_math',
-            courseTitle: 'SSC-27 Higher Math Booster Batch (Higher Math)',
-            method: 'bkash',
-            amount: '৳ 299',
-            senderNumber: '01823456789',
-            trxId: 'BLA774102',
-            student: { name: 'Tanvir Hossain', phone: '01823456789', college: 'Notre Dame College' },
-            status: 'approved',
-            submittedAt: 'Nov 19, 2026, 09:40 PM',
-            approvedAt: 'Nov 19, 2026, 10:00 PM',
-            timestamp: Date.now() - 86400000
-          },
-          {
-            id: 'ORD-328206',
-            course: 'ssc_english',
-            courseTitle: 'SSC-27 English Suggestion Course (English)',
-            method: 'bkash',
-            amount: '৳ 299',
-            senderNumber: '01712345678',
-            trxId: 'BLA2025BAA',
-            student: { name: 'Rakib Hasan', phone: '01712345678', college: 'Dhaka Residential Model College' },
-            status: 'deleted',
-            deletedAt: 'Nov 20, 2026, 08:08 PM',
-            timestamp: Date.now() - 4000000
-          }
-        ];
-        localStorage.setItem('insight_all_orders', JSON.stringify(orders));
+      // Clean up legacy dummy orders (Rakib Hasan, Sadia Islam, Tanvir Hossain, etc.)
+      const cleanedOrders = (orders || []).filter(function(o) {
+        return o && o.id && !['ORD-251744', 'ORD-199707', 'ORD-448201', 'ORD-328206'].includes(o.id);
+      });
+      if (cleanedOrders.length !== (orders || []).length) {
+        localStorage.setItem('insight_all_orders', JSON.stringify(cleanedOrders));
       }
     }
 
@@ -10857,28 +10976,40 @@ const html = `<!DOCTYPE html>
 
       const valTotalVisitors = document.getElementById('valTotalVisitors');
 
+      // Calculate real dynamic numbers from actual enrollments
+      const allRealOrders = getAllOrders();
+      const realApproved = allRealOrders.filter(function(o) { return o.status === 'approved'; });
+      let realRevenueNum = 0;
+      realApproved.forEach(function(o) {
+        const amt = parseInt((o.amount || '0').replace(/[^0-9]/g, ''), 10) || 0;
+        realRevenueNum += amt;
+      });
+
+      const displaySales = isPresent ? String(realApproved.length) : '0';
+      const displayEarning = isPresent ? ('৳ ' + realRevenueNum.toLocaleString()) : '৳ 0';
+
       if (lblSalesTitle) lblSalesTitle.innerText = isPresent ? 'This Month Sales' : currentData.nameEn + ' Sales';
-      if (valSales) valSales.innerText = currentData.sales;
+      if (valSales) valSales.innerText = displaySales;
 
       if (lblEarningTitle) lblEarningTitle.innerText = isPresent ? 'This Month Earning' : currentData.nameEn + ' Earning';
-      if (valEarning) valEarning.innerText = currentData.earning;
+      if (valEarning) valEarning.innerText = displayEarning;
 
-      if (valTotalEarning) valTotalEarning.innerText = currentData.totalEarning;
+      if (valTotalEarning) valTotalEarning.innerText = displayEarning;
 
       if (lblVisitorsTitle) lblVisitorsTitle.innerText = isPresent ? 'This Month Visitors' : currentData.nameEn + ' Visitors';
-      if (valVisitors) valVisitors.innerText = currentData.visitors;
+      if (valVisitors) valVisitors.innerText = '0';
 
-      if (valTotalVisitors) valTotalVisitors.innerText = currentData.totalVisitors;
+      if (valTotalVisitors) valTotalVisitors.innerText = '0';
 
       const gRevTitle = document.getElementById('graphRevTitle');
       const gRevTotal = document.getElementById('graphRevTotal');
       if (gRevTitle) gRevTitle.innerText = currentData.nameEn + ' Revenue Movement';
-      if (gRevTotal) gRevTotal.innerText = currentData.earning;
+      if (gRevTotal) gRevTotal.innerText = displayEarning;
 
       const gVisTitle = document.getElementById('graphVisTitle');
       const gVisTotal = document.getElementById('graphVisTotal');
       if (gVisTitle) gVisTitle.innerText = currentData.nameEn + ' Total Visitors Movement';
-      if (gVisTotal) gVisTotal.innerText = currentData.visitors + ' Visitors';
+      if (gVisTotal) gVisTotal.innerText = '0 Visitors';
 
       // Render the 2 SVG Graphs with currentData points
       renderRevenueSvg(currentData);
@@ -11667,8 +11798,65 @@ const html = `<!DOCTYPE html>
           <h2 class="text-xl sm:text-2xl font-extrabold text-sky-600 tracking-tight mt-2">
             কেমন আছো? আমি তোমার ছোট্ট বন্ধু!
           </h2>
+          <p class="text-xs text-slate-500 mt-1 max-w-md">
+            নিচের যেকোনো একটি প্রশ্নে ক্লিক করো অথবা তোমার পড়া ও অংকের প্রশ্ন নিচে টাইপ করো:
+          </p>
 
-          
+          <!-- Quick Prompt Buttons (8 One-Click Helpers requested by user) -->
+          <div class="mt-5 max-w-xl w-full text-left">
+            <p class="text-center text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2.5">💡 এক ক্লিকে সমাধান শুরু করো:</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              
+              <!-- HSC Physics -->
+              <button onclick="sendQuickPrompt('HSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">⚡</span>
+                <span class="truncate">HSC physics গুরুত্বপূর্ণ সূত্র</span>
+              </button>
+
+              <!-- HSC Accounting -->
+              <button onclick="sendQuickPrompt('HSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">📊</span>
+                <span class="truncate">HSC accounting গুরুত্বপূর্ণ সূত্র</span>
+              </button>
+
+              <!-- HSC Math -->
+              <button onclick="sendQuickPrompt('HSC math গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">📐</span>
+                <span class="truncate">HSC math গুরুত্বপূর্ণ সূত্র</span>
+              </button>
+
+              <!-- SSC Physics -->
+              <button onclick="sendQuickPrompt('SSC physics গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">🧲</span>
+                <span class="truncate">SSC physics গুরুত্বপূর্ণ সূত্র</span>
+              </button>
+
+              <!-- SSC Accounting -->
+              <button onclick="sendQuickPrompt('SSC accounting গুরুত্বপূর্ণ সূত্রগুলো দাও')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">📈</span>
+                <span class="truncate">SSC accounting গুরুত্বপূর্ণ সূত্র</span>
+              </button>
+
+              <!-- HSC ICT Guideline -->
+              <button onclick="sendQuickPrompt('HSC ICT kivabe porle valo hoy?')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">💡</span>
+                <span class="truncate">HSC ICT কীভাবে পড়লে ভালো হয়?</span>
+              </button>
+
+              <!-- ICT Boolean Algebra -->
+              <button onclick="sendQuickPrompt('ICT বুলিয়ান অ্যালজেবরার শর্টকাট নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">⚙️</span>
+                <span class="truncate">ICT বুলিয়ান অ্যালজেবরার শর্টকাট নিয়ম</span>
+              </button>
+
+              <!-- HSC English Summary -->
+              <button onclick="sendQuickPrompt('এইচএসসি ইংরেজি ১ম পত্রের সামারি লেখার নিয়ম')" class="p-2.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 hover:text-sky-700 border border-slate-200/90 hover:border-sky-300 shadow-2xs transition flex items-center gap-2 font-medium cursor-pointer group text-left">
+                <span class="text-sm group-hover:scale-110 transition shrink-0">✍️</span>
+                <span class="truncate">এইচএসসি ইংরেজি ১ম পত্রের সামারি লেখার নিয়ম</span>
+              </button>
+
+            </div>
+          </div>
 
         </div>
 
@@ -11853,10 +12041,24 @@ const html = `<!DOCTYPE html>
       sidebar.classList.toggle('shadow-2xl');
     }
 
-    // Audio Chime / Voice Greeting (Completely silenced per user request)
+    // Audio Chime on Entrance Door (Restored gentle Web Audio Chime per user request)
     function playDoorGreetingAudio() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
+      try {
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(659.25, audioCtx.currentTime + 0.15); // E5
+        osc.frequency.exponentialRampToValueAtTime(783.99, audioCtx.currentTime + 0.3); // G5
+        gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.5);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.5);
+      } catch (e) {
+        // AudioContext restricted or unavailable
       }
     }
 
@@ -11969,6 +12171,14 @@ const html = `<!DOCTYPE html>
         input.value = text;
         input.focus();
       }
+    }
+
+    function sendQuickPrompt(text) {
+      const input = document.getElementById('chottoBondhuInput');
+      if (input) {
+        input.value = text;
+      }
+      sendChottoBondhuMessage();
     }
 
     function handleChottoInputKeydown(e) {
