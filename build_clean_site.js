@@ -3711,7 +3711,6 @@ const html = `<!DOCTYPE html>
                     <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-black uppercase tracking-wider text-slate-500">
                       <th class="py-3.5 px-4">Student Name</th>
                       <th class="py-3.5 px-4">Phone Number</th>
-                      <th class="py-3.5 px-4">Auth Method</th>
                       <th class="py-3.5 px-4">Active Device</th>
                       <th class="py-3.5 px-4">Last Active / Joined</th>
                       <th class="py-3.5 px-4 text-right">Actions & Quick Contact</th>
@@ -10972,7 +10971,7 @@ const html = `<!DOCTYPE html>
       if (!tbody) return;
 
       if (adminStudentsList.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-8 text-center text-slate-400 font-semibold">Loading students from Firebase Cloud...</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="py-8 text-center text-slate-400 font-semibold">Loading students from Firebase Cloud...</td></tr>';
         await loadAdminStudents();
       }
 
@@ -10989,7 +10988,7 @@ const html = `<!DOCTYPE html>
       updateStudentsBadgeCount();
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="py-12 text-center text-slate-400 font-semibold">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="py-12 text-center text-slate-400 font-semibold">কোনো শিক্ষার্থী পাওয়া যায়নি।</td></tr>';
         return;
       }
 
@@ -11016,7 +11015,6 @@ const html = `<!DOCTYPE html>
             '</div>' +
           '</td>' +
           '<td class="py-3.5 px-4 font-mono font-bold text-slate-800">' + phone + '</td>' +
-          '<td class="py-3.5 px-4">' + authBadge + '</td>' +
           '<td class="py-3.5 px-4 text-slate-600 font-semibold">' + device + '</td>' +
           '<td class="py-3.5 px-4 text-slate-500">' + lastActive + '</td>' +
           '<td class="py-3.5 px-4 text-right">' +
@@ -11073,15 +11071,14 @@ const html = `<!DOCTYPE html>
         return;
       }
 
-      const rows = [['Name', 'Phone Number', 'Email', 'Auth Method', 'Device', 'Last Active']];
+      const rows = [['Name', 'Phone Number', 'Email', 'Device', 'Last Active']];
       adminStudentsList.forEach(function(s) {
         const name = (s.name || 'Student').replace(/,/g, ' ');
         const phone = s.phone || '';
         const email = s.email || '';
-        const auth = s.authProvider || 'phone_otp';
         const device = (s.lastDeviceName || 'Windows PC').replace(/,/g, ' ');
         const date = s.lastLogin ? new Date(s.lastLogin).toLocaleDateString() : '';
-        rows.push([name, phone, email, auth, device, date]);
+        rows.push([name, phone, email, device, date]);
       });
 
       const csvContent = '\\uFEFF' + rows.map(function(r) { return r.join(','); }).join('\\n');
