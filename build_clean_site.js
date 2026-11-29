@@ -3656,7 +3656,6 @@ const html = `<!DOCTYPE html>
                   <span>Registered Students</span>
                   <span id="studentsTabCountBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800 font-extrabold font-mono">0 Students</span>
                 </h2>
-                <p class="text-xs text-slate-500">Live student directory synced directly with Google Cloud Firebase Firestore</p>
               </div>
 
               <!-- Action Buttons -->
@@ -3671,13 +3670,10 @@ const html = `<!DOCTYPE html>
             </div>
 
             <!-- Search Bar for Students -->
-            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="w-full sm:w-96 relative">
+            <div class="p-4 rounded-2xl bg-white border border-slate-200/90 flex items-center justify-between gap-3">
+              <div class="w-full relative">
                 <input type="text" id="adminStudentsSearchInput" oninput="handleStudentsSearch(this.value)" placeholder="Search by student name, phone number, email..." class="w-full pl-9 pr-3.5 py-2.5 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:border-blue-600 bg-slate-50 focus:bg-white transition" />
                 <span class="absolute left-3 top-3 text-slate-400 text-xs">🔍</span>
-              </div>
-              <div class="text-xs text-slate-500 font-medium">
-                ⚡ Firebase Cloud Status: <span class="font-bold text-emerald-600">● Connected (Live)</span>
               </div>
             </div>
 
@@ -3692,7 +3688,7 @@ const html = `<!DOCTYPE html>
                       <th class="py-3.5 px-4">Auth Method</th>
                       <th class="py-3.5 px-4">Active Device</th>
                       <th class="py-3.5 px-4">Last Active / Joined</th>
-                      <th class="py-3.5 px-4 text-right">Quick Contact</th>
+                      <th class="py-3.5 px-4 text-right">Actions & Quick Contact</th>
                     </tr>
                   </thead>
                   <tbody id="adminStudentsTableBody" class="divide-y divide-slate-100 text-xs font-medium">
@@ -10694,6 +10690,19 @@ const html = `<!DOCTYPE html>
     let adminStudentsSearchQuery = '';
 
     async function loadAdminStudents() {
+      // 0. Check localStorage cached students
+      try {
+        const cached = localStorage.getItem('insight_admin_students');
+        if (cached) {
+          const parsed = JSON.parse(cached);
+          if (Array.isArray(parsed)) {
+            adminStudentsList = parsed;
+            updateStudentsBadgeCount();
+            return adminStudentsList;
+          }
+        }
+      } catch (e) {}
+
       const list = [];
 
       // 1. Fetch from Firestore students collection
@@ -10740,6 +10749,9 @@ const html = `<!DOCTYPE html>
       }
 
       adminStudentsList = list;
+      try {
+        localStorage.setItem('insight_admin_students', JSON.stringify(list));
+      } catch (e) {}
       updateStudentsBadgeCount();
       return adminStudentsList;
     }
@@ -10806,12 +10818,36 @@ const html = `<!DOCTYPE html>
           '<td class="py-3.5 px-4 text-slate-500">' + lastActive + '</td>' +
           '<td class="py-3.5 px-4 text-right">' +
             '<div class="flex items-center justify-end gap-1.5">' +
-              '<a href="https://wa.me/' + waPhone + '" target="_blank" class="p-1.5 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition shadow-2xs font-bold text-xs" title="WhatsApp এ মেসেজ পাঠান">💬 WhatsApp</a>' +
-              '<a href="tel:' + phone + '" class="p-1.5 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 transition shadow-2xs font-bold text-xs" title="সরাসরি কল দিন">📞 Call</a>' +
+              '<button type="button" data-phone="' + phone + '" data-name="' + (s.name || 'শিক্ষার্থী') + '" onclick="deleteAdminStudent(this.dataset.phone, this.dataset.name)" class="p-1.5 px-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 hover:text-rose-700 transition shadow-2xs font-bold text-xs flex items-center gap-1 cursor-pointer border border-rose-200/70" title="শিক্ষার্থী মুছে ফেলুন">' +
+                '<span>🗑️</span>' +
+                '<span>Delete</span>' +
+              '</button>' +
+              '<a href="https://wa.me/' + waPhone + '" target="_blank" class="p-1.5 px-2 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 transition shadow-2xs font-bold text-xs" title="WhatsApp এ মেসেজ পাঠান">💬 WhatsApp</a>' +
+              '<a href="tel:' + phone + '" class="p-1.5 px-2 rounded-lg bg-blue-100 hover:bg-blue-200 text-blue-800 transition shadow-2xs font-bold text-xs" title="সরাসরি কল দিন">📞 Call</a>' +
             '</div>' +
           '</td>' +
         '</tr>';
       }).join('');
+    }
+
+    function deleteAdminStudent(phone, name) {
+      if (!confirm((name ? '"' + name + '"' : 'এই শিক্ষার্থী') + '-কে তালিকা থেকে ডিলিট করতে চান?')) {
+        return;
+      }
+      adminStudentsList = adminStudentsList.filter(s => s.phone !== phone);
+      try {
+        localStorage.setItem('insight_admin_students', JSON.stringify(adminStudentsList));
+        const localLead = localStorage.getItem('insight_student_lead');
+        if (localLead) {
+          const parsed = JSON.parse(localLead);
+          if (parsed && parsed.phone === phone) {
+            localStorage.removeItem('insight_student_lead');
+          }
+        }
+      } catch (e) {}
+      updateStudentsBadgeCount();
+      renderAdminStudents();
+      showToast('শিক্ষার্থী সফলভাবে তালিকা থেকে মুছে ফেলা হয়েছে! 🗑️', 'success');
     }
 
     function handleStudentsSearch(val) {
@@ -10820,7 +10856,8 @@ const html = `<!DOCTYPE html>
     }
 
     async function refreshAdminStudentsList() {
-      showToast('Refreshing students directory from Firebase Cloud...', 'info');
+      showToast('Refreshing students directory...', 'info');
+      localStorage.removeItem('insight_admin_students');
       adminStudentsList = [];
       await loadAdminStudents();
       renderAdminStudents();
