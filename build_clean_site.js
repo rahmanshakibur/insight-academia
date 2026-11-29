@@ -8890,6 +8890,7 @@ const html = `<!DOCTYPE html>
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      renderChatHistoryList();
       if (currentUser) updateNavUser(currentUser);
       startAboutCarousel();
 
@@ -11511,8 +11512,8 @@ const html = `<!DOCTYPE html>
         <div class="door-avatar-kid absolute inset-0 flex flex-col items-center justify-between pt-4 pb-3 px-3 z-10 pointer-events-none">
           
           <!-- Character Container (Sakib smiling and waving) -->
-          <div class="relative w-full h-[265px] sm:h-[285px] flex items-end justify-center kid-float overflow-hidden rounded-t-full">
-            <img src="${sakibWavingDoorB64}" alt="স্বাধীন ভাই কার্টুন অবতার" class="w-full h-full object-cover object-top drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]" />
+          <div class="relative w-full h-[265px] sm:h-[285px] flex items-end justify-center kid-float overflow-hidden rounded-t-full pt-4">
+            <img src="${sakibWavingDoorB64}" alt="স্বাধীন ভাই কার্টুন অবতার" class="w-full h-full object-contain object-bottom transform scale-90 translate-y-1 drop-shadow-[0_8px_25px_rgba(0,0,0,0.7)]" />
           </div>
 
           <!-- Speech Bubble directly below character -->
@@ -11603,10 +11604,21 @@ const html = `<!DOCTYPE html>
         </div>
 
         <!-- New Chat Button -->
-        <button onclick="resetChottoBondhuChat()" class="mt-4 w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-98 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer">
+        <button onclick="createNewChatSession()" class="mt-4 w-full py-2.5 px-4 rounded-2xl bg-sky-50 hover:bg-sky-100 active:scale-98 text-sky-800 font-bold text-xs sm:text-sm border border-sky-200/90 shadow-xs transition flex items-center gap-2.5 cursor-pointer">
           <svg class="w-4 h-4 text-sky-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
-          <span>নতুন প্রশ্ন / New Chat</span>
+          <span>+ New Chat</span>
         </button>
+
+        <!-- Dynamic Chat History (User Requirement: History List) -->
+        <div class="mt-4 flex flex-col flex-1 overflow-hidden">
+          <div class="flex items-center justify-between px-1 mb-2">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">পূর্ববর্তী চ্যাট হিস্ট্রি</span>
+            <button onclick="clearAllChatHistory()" title="সব চ্যাট মুছুন" class="text-[10px] text-slate-400 hover:text-red-500 transition cursor-pointer">সব মুছুন</button>
+          </div>
+          <div id="chottoBondhuHistoryList" class="flex-1 overflow-y-auto space-y-1.5 pr-1 max-h-[calc(100vh-280px)] custom-scrollbar">
+            <!-- Dynamically populated history sessions -->
+          </div>
+        </div>
 
         </div>
 
@@ -11664,15 +11676,9 @@ const html = `<!DOCTYPE html>
           </div>
 
           <!-- Welcoming Headlines -->
-          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
-            Where should we start?
-          </h2>
-          <p class="text-sky-600 font-bold text-sm sm:text-base mt-1">
+          <h2 class="text-xl sm:text-2xl font-extrabold text-sky-600 tracking-tight mt-2">
             কেমন আছো? আমি তোমার ছোট্ট বন্ধু!
-          </p>
-          <p class="text-slate-500 text-xs sm:text-sm mt-1 max-w-lg">
-            যেকোনো পড়া বা প্রশ্নের ছবি আপলোড করো, স্ক্রিনশট পেস্ট (Ctrl+V) করো অথবা প্রশ্ন লিখে দাও—ভুল ধরিয়ে দিয়ে সহজ নিয়মে সমাধান বুঝিয়ে দেব!
-          </p>
+          </h2>
 
           
 
@@ -11722,8 +11728,8 @@ const html = `<!DOCTYPE html>
 
           </div>
 
-          <p class="text-[10px] text-center text-slate-400 mt-2">
-            ছোট্ট বন্ধু AI নির্ভুল শিক্ষামূলক সহায়তায় সচেষ্ট। পরীক্ষার চূড়ান্ত প্রস্তুতির জন্য ইনসাইট একাডেমিয়ার শিক্ষকদের পরামর্শ নিন।
+          <p class="text-[11px] sm:text-xs text-center text-slate-400 mt-2 font-medium">
+            প্রিয় বন্ধুরা, আমি একটা AI। তাই আমার ভুল হতে পারে।
           </p>
 
         </div>
@@ -12002,6 +12008,122 @@ const html = `<!DOCTYPE html>
       }
     }
 
+    // ==========================================
+    // CHOTTO BONDHU CHAT HISTORY & SESSIONS
+    // ==========================================
+    let activeChatSessionId = null;
+
+    function getStoredChatSessions() {
+      try {
+        return JSON.parse(localStorage.getItem('ia_chotto_sessions') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveChatSessions(sessions) {
+      try {
+        localStorage.setItem('ia_chotto_sessions', JSON.stringify(sessions));
+      } catch (e) {
+        console.warn('Failed to save chat sessions to localStorage:', e);
+      }
+    }
+
+    function renderChatHistoryList() {
+      const listEl = document.getElementById('chottoBondhuHistoryList');
+      if (!listEl) return;
+      const sessions = getStoredChatSessions();
+      if (sessions.length === 0) {
+        listEl.innerHTML = '<div class="text-[11px] text-slate-400 text-center py-4 italic">কোনো পূর্ববর্তী চ্যাট নেই</div>';
+        return;
+      }
+      listEl.innerHTML = sessions.map(s => {
+        const isActive = s.id === activeChatSessionId;
+        const activeClass = isActive
+          ? 'bg-sky-100 text-sky-800 font-bold border-sky-300'
+          : 'bg-slate-50 hover:bg-sky-50/70 text-slate-700 border-slate-100';
+        const safeTitle = (s.title || 'নতুন চ্যাট').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return '<div class="group flex items-center justify-between p-2 rounded-xl text-xs border transition cursor-pointer ' + activeClass + '" data-session-id="' + s.id + '" onclick="loadChatSession(this.dataset.sessionId)">' +
+          '<div class="flex items-center gap-2 truncate pr-1">' +
+            '<span class="text-sky-500 shrink-0">💬</span>' +
+            '<span class="truncate">' + safeTitle + '</span>' +
+          '</div>' +
+          '<button data-del-id="' + s.id + '" onclick="event.stopPropagation(); deleteChatSession(this.dataset.delId)" class="opacity-0 group-hover:opacity-100 hover:text-red-500 p-0.5 text-slate-400 transition" title="মুছুন">×</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    function createNewChatSession() {
+      activeChatSessionId = null;
+      resetChottoBondhuChat();
+      renderChatHistoryList();
+    }
+
+    function loadChatSession(sessionId) {
+      const sessions = getStoredChatSessions();
+      const target = sessions.find(s => s.id === sessionId);
+      if (!target) return;
+      activeChatSessionId = sessionId;
+      chottoConversation = target.messages || [];
+      const welcome = document.getElementById('chottoBondhuWelcomeScreen');
+      const list = document.getElementById('chottoBondhuMessagesList');
+      if (welcome) welcome.classList.add('hidden');
+      if (list) {
+        list.innerHTML = '';
+        chottoConversation.forEach(msg => {
+          if (msg.role === 'user') {
+            appendUserMessageToUI(msg.text, msg.image ? { dataUrl: msg.image } : null);
+          } else if (msg.role === 'ai') {
+            appendAiMessageToUI(msg.text);
+          }
+        });
+      }
+      renderChatHistoryList();
+    }
+
+    function deleteChatSession(sessionId) {
+      let sessions = getStoredChatSessions();
+      sessions = sessions.filter(s => s.id !== sessionId);
+      saveChatSessions(sessions);
+      if (activeChatSessionId === sessionId) {
+        createNewChatSession();
+      } else {
+        renderChatHistoryList();
+      }
+    }
+
+    function clearAllChatHistory() {
+      if (confirm('আপনি কি সমস্ত চ্যাট হিস্ট্রি মুছে ফেলতে চান?')) {
+        localStorage.removeItem('ia_chotto_sessions');
+        createNewChatSession();
+      }
+    }
+
+    function recordMessageInSession(role, text, imageObj) {
+      let sessions = getStoredChatSessions();
+      if (!activeChatSessionId) {
+        activeChatSessionId = 'chat_' + Date.now();
+        const titleText = (text || 'ছবি প্রশ্ন').substring(0, 32) + (text && text.length > 32 ? '...' : '');
+        sessions.unshift({
+          id: activeChatSessionId,
+          title: titleText,
+          createdAt: new Date().toISOString(),
+          messages: []
+        });
+      }
+      const current = sessions.find(s => s.id === activeChatSessionId);
+      if (current) {
+        current.messages.push({
+          role: role,
+          text: text,
+          image: imageObj ? imageObj.dataUrl : null,
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+        });
+        saveChatSessions(sessions);
+        renderChatHistoryList();
+      }
+    }
+
     function resetChottoBondhuChat() {
       chottoConversation = [];
       const list = document.getElementById('chottoBondhuMessagesList');
@@ -12050,8 +12172,9 @@ const html = `<!DOCTYPE html>
       const welcome = document.getElementById('chottoBondhuWelcomeScreen');
       if (welcome) welcome.classList.add('hidden');
 
-      // Add user message to UI
+      // Add user message to UI & history session
       appendUserMessageToUI(text, imageObj);
+      recordMessageInSession('user', text, imageObj);
 
       // Clear input and current image
       if (input) input.value = '';
@@ -12112,6 +12235,7 @@ const html = `<!DOCTYPE html>
         // Remove typing indicator and render AI message
         removeTypingIndicator(typingId);
         appendAiMessageToUI(aiResultText);
+        recordMessageInSession('ai', aiResultText, null);
 
       } catch (err) {
         removeTypingIndicator(typingId);
