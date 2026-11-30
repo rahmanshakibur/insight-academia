@@ -2,30 +2,25 @@
 *
 .*
 
-# Whitelist core production & documentation files
+# Whitelist Core Production Web App Files
 !index.html
 !insight_academia_multipage.html
-!README.md
-!sitemap.xml
-!robots.txt
+!build_clean_site.js
 !server.js
 !vercel.json
-!build_clean_site.js
-!favicon.png
+!README.md
+!.gitignore
+
+# Whitelist Web Standards, PWA Icons & SEO
+!robots.txt
+!sitemap.xml
 !favicon.ico
+!favicon.png
 !apple-touch-icon.png
 !icon-192.png
 !icon-512.png
-!sakib_cartoon_base64.txt
-!sakib_waving_door_base64.txt
-!sakib_cartoon_user_512.jpg
-!sakib_cartoon_svg.txt
-!sakib_cartoon_svg_base64.txt
-!sakib_avatar_base64.txt
-!sakib_avatar_close.jpg
 !google*.html
-!.gitignore
 
-# Whitelist Vercel Serverless API Functions
+# Whitelist Vercel Serverless Functions
 !api/
 !api/**
