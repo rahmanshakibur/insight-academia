@@ -45,6 +45,8 @@ const sakibCartoonB64 = fs.readFileSync(path.join(dir, 'sakib_cartoon_base64.txt
 const sakibWavingDoorB64 = fs.readFileSync(path.join(dir, 'sakib_waving_door_base64.txt'), 'utf8').trim();
 const ladyRobotWavingB64 = fs.readFileSync(path.join(dir, 'lady_robot_full_base64.txt'), 'utf8').trim();
 const ladyRobotAvatarB64 = fs.readFileSync(path.join(dir, 'lady_robot_avatar_base64.txt'), 'utf8').trim();
+const teacherMahdiB64 = fs.readFileSync(path.join(dir, 'teacher_mahdi_base64.txt'), 'utf8').trim();
+const bookBiologyB64 = fs.readFileSync(path.join(dir, 'book_biology_base64.txt'), 'utf8').trim();
 
 const html = `<!DOCTYPE html>
 <html lang="bn">
@@ -2226,6 +2228,18 @@ const html = `<!DOCTYPE html>
         </span>
       </div>
 
+      <!-- Marquee Item: মাহদী ভাই -->
+      <div onclick="switchOfflineTeacherPanel('all'); navigateTo('teachers'); setTeacherMode('offline');" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-3xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col items-center text-center cursor-pointer group">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-500 via-teal-500 to-green-400 shadow-xs mb-3 group-hover:scale-105 transition-transform duration-200">
+          <img src="data:image/jpeg;base64,${teacherMahdiB64}" alt="Imam Hasan Mahdi" class="w-full h-full object-cover rounded-full bg-slate-100" />
+        </div>
+        <h5 class="text-sm sm:text-base font-bold text-slate-800 truncate w-full group-hover:text-emerald-600 transition-colors">ইমাম হাসান মাহদী ভাই</h5>
+        <p class="text-xs text-slate-500 truncate w-full mt-1">Brac University, Microbiology</p>
+        <span class="text-[10px] sm:text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full mt-2.5 truncate max-w-full">
+          জীববিজ্ঞান (Biology)
+        </span>
+      </div>
+
                         <!-- SET 2 (Duplicate for Seamless Infinite Loop) -->
 
       <!-- Marquee Item: রাজিব ভাই -->
@@ -2349,6 +2363,17 @@ const html = `<!DOCTYPE html>
       </div>
                       </div>
                     </div>
+      <!-- Marquee Item: মাহদী ভাই -->
+      <div onclick="switchOfflineTeacherPanel('all'); navigateTo('teachers'); setTeacherMode('offline');" class="w-52 sm:w-60 flex-shrink-0 bg-white rounded-3xl p-5 border border-slate-200/90 shadow-2xs hover:shadow-md hover:border-emerald-300 transition-all flex flex-col items-center text-center cursor-pointer group">
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full p-1 bg-gradient-to-tr from-emerald-500 via-teal-500 to-green-400 shadow-xs mb-3 group-hover:scale-105 transition-transform duration-200">
+          <img src="data:image/jpeg;base64,${teacherMahdiB64}" alt="Imam Hasan Mahdi" class="w-full h-full object-cover rounded-full bg-slate-100" />
+        </div>
+        <h5 class="text-sm sm:text-base font-bold text-slate-800 truncate w-full group-hover:text-emerald-600 transition-colors">ইমাম হাসান মাহদী ভাই</h5>
+        <p class="text-xs text-slate-500 truncate w-full mt-1">Brac University, Microbiology</p>
+        <span class="text-[10px] sm:text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-100 px-3 py-1 rounded-full mt-2.5 truncate max-w-full">
+          জীববিজ্ঞান (Biology)
+        </span>
+      </div>
                   </div>
 
                   <!-- SECTION 2: কোর্সে যা থাকছে (Offline Features Grid - Matching Screenshot 3 without recording backup) -->
@@ -4760,6 +4785,31 @@ const html = `<!DOCTYPE html>
               </div>
             </div>
           </div>
+              <!-- Card: Imam Hasan Mahdi -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherMahdiB64}" alt="Imam Hasan Mahdi" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Imam Hasan Mahdi</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookBiologyB64}" alt="জীববিজ্ঞান পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">জীববিজ্ঞান (Biology)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Biology, Insight Academia</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Dept. of Microbiology, Brac University</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/InsightAcademiaOfficial" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
         </div>
         <!-- END CONTAINER 1: ONLINE FACULTY -->
 
@@ -4933,6 +4983,31 @@ const html = `<!DOCTYPE html>
                     <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                   </a>
                   <a href="https://www.facebook.com/abdulaziz.anik.14" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card: Imam Hasan Mahdi -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherMahdiB64}" alt="Imam Hasan Mahdi" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Imam Hasan Mahdi</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookBiologyB64}" alt="জীববিজ্ঞান পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">জীববিজ্ঞান (Biology)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Biology, Insight Academia</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Dept. of Microbiology, Brac University</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/InsightAcademiaOfficial" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
                   </a>
                 </div>
@@ -5348,6 +5423,300 @@ const html = `<!DOCTYPE html>
             </div>
           </div>
 
+
+          <!-- 3. ALL OFFLINE PANEL (সকল অফলাইন শিক্ষকবৃন্দ) -->
+          <div id="panel-offline-teachers-all" class="offline-teacher-panel-content hidden mb-12">
+            <div class="mb-6 flex flex-wrap items-center justify-between pb-3 border-b border-emerald-200/80 gap-3">
+              <div>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-emerald-600 uppercase tracking-tight">Offline Faculty • সকল অফলাইন শিক্ষকবৃন্দ</h3>
+                <p class="text-xs sm:text-sm text-slate-500 font-medium mt-1">শান্তিনগর ও শাহজাহানপুর ব্রাঞ্চের সকল অফলাইন মেন্টর ও শিক্ষকবৃন্দ</p>
+              </div>
+            </div>
+
+            <!-- All Offline Teachers Grid: 10 teachers + Imam Hasan Mahdi at the very end -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              <!-- Card 1: Tarequl Islam Rajib -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherRajibB64}" alt="Tarequl Islam Rajib" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Tarequl Islam Rajib</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookSscEngB64}" alt="ইংরেজি পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">ইংরেজি (English)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - English</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Founder & CEO, Insight Academia</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">MBA, University of Dhaka</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/tarequl.islam.71619533" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 2: Farukul Islam Nayan (Founder, Insight Academia) -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="business">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherNayanB64}" alt="Farukul Islam Nayan" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-4 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Farukul Islam Nayan</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-amber-50/90 border border-amber-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookFinanceB64}" alt="ফিন্যান্স ও ব্যাংকিং বই" class="w-5 h-7 object-cover rounded shadow-2xs border border-amber-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-amber-900">ফিন্যান্স ও ব্যাংকিং</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Finance & Banking</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Founder, Insight Academia</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">BBA in MIS, Government Titumir College (Affiliated with University of Dhaka)</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/nayan.islam.902266" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 3: Ikra Islam -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherIkraB64}" alt="Ikra Islam" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Ikra Islam</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookSscEngB64}" alt="ইংরেজি পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">ইংরেজি (English)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - English, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-700 mt-1">Founder, Parrot English School</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Dept. of English, ULAB</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@ParrotEnglishSchool" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/ikra.islam.16100" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 4: Md. Sakibur Rahman Shadhin (Math) -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherSakibB64}" alt="Md. Sakibur Rahman Shadhin" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Md. Sakibur Rahman Shadhin</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-blue-50/90 border border-blue-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookMathB64}" alt="গণিত পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-blue-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-blue-900">সাধারণ গণিত</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Math, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Founder & CEO, Code Cafe by Sakib</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">BSc in CSE, Southeast University</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@CodeCafebySakib" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/shadhin.sakib.16" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 5: Abdul Aziz Anik -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherAnikB64}" alt="Abdul Aziz Anik" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Abdul Aziz Anik</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-sky-50/90 border border-sky-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookSscPhysicsB64}" alt="পদার্থবিজ্ঞান ও রসায়ন বই" class="w-5 h-7 object-cover rounded shadow-2xs border border-sky-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-sky-900">পদার্থবিজ্ঞান ও রসায়ন (Physics & Chemistry)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Physics & Chemistry, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-700 mt-1">Founder, Aziz Physics Solution</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Ex-NDC, BUTEX</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.facebook.com/sciencecourt22/" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Science Court">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/abdulaziz.anik.14" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 6: Shirajul Islam Noor Rifat -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherRifatB64}" alt="Shirajul Islam Noor Rifat" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Shirajul Islam Noor Rifat</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-rose-50/90 border border-rose-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookSscBanglaB64}" alt="বাংলা সাহিত্য পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-rose-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-rose-900">বাংলা (Bangla)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Bangla, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Dept. of Finance, University of Dhaka</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/shirajulislamnoor.rifat" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 7: Prity Bhowmick -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherPrityB64}" alt="Prity Bhowmick" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Prity Bhowmick</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-rose-50/90 border border-rose-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookSscBanglaB64}" alt="বাংলা সাহিত্য পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-rose-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-rose-900">বাংলা (Bangla)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Bangla, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Dept. of Mathematics, Eden College</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61571038861713" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 8: Sumaiya Akter Boishaki -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="business">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherBoishakiB64}" alt="Sumaiya Akter Boishaki" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Sumaiya Akter Boishaki</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-indigo-50/90 border border-indigo-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookManagementB64}" alt="ব্যবসায় ব্যবস্থাপনা পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-indigo-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-indigo-900">ম্যানেজমেন্ট (Management)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Management, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Dept. of MIS, University of Dhaka</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61571038861713" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 9: Rakib Hasan -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="business">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherRakibB64}" alt="Rakib Hasan" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Rakib Hasan</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookAccountingB64}" alt="হিসাববিজ্ঞান পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">হিসাববিজ্ঞান (Accounting)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Accounting, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Dept. of Accounting, Titumir College</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61571038861713" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card 10: Tonmoy -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="business">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherTonmoyB64}" alt="Tonmoy" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Tonmoy</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookAccountingB64}" alt="হিসাববিজ্ঞান পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">হিসাববিজ্ঞান (Accounting)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Accounting, Insight Academia</p>
+                    <p class="text-xs font-semibold text-slate-600 mt-1">Dept. of Finance and Banking, University of Dhaka</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/profile.php?id=61571038861713" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+              <!-- Card: Imam Hasan Mahdi -->
+              <div class="teacher-card-item bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group" data-dept="science">
+                <div class="flex flex-col items-center text-center">
+                  <div class="relative w-full aspect-square rounded-2xl overflow-hidden bg-slate-100 border border-slate-100 shadow-inner">
+                    <img src="data:image/jpeg;base64,${teacherMahdiB64}" alt="Imam Hasan Mahdi" class="w-full h-full object-cover object-top" />
+                  </div>
+                  <div class="mt-5 w-full flex flex-col items-center">
+                    <h3 class="text-xl font-bold text-slate-900 tracking-tight">Imam Hasan Mahdi</h3>
+                    <div class="mt-2.5 inline-flex items-center gap-2 bg-emerald-50/90 border border-emerald-200/90 px-3 py-1 rounded-xl shadow-2xs">
+                      <img src="data:image/jpeg;base64,${bookBiologyB64}" alt="জীববিজ্ঞান পাঠ্যবই" class="w-5 h-7 object-cover rounded shadow-2xs border border-emerald-200/90 shrink-0" />
+                      <span class="text-xs font-bold text-emerald-900">জীববিজ্ঞান (Biology)</span>
+                    </div>
+                    <p class="text-xs font-semibold text-slate-800 mt-2.5">Instructor - Biology, Insight Academia</p>
+                    <p class="text-xs text-slate-500 font-medium mt-1">Dept. of Microbiology, Brac University</p>
+                  </div>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-center gap-3">
+                  <a href="https://www.youtube.com/@InsightAcademia-k2v" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#EF4444] hover:bg-red-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="YouTube">
+                    <svg class="w-4 h-4 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                  </a>
+                  <a href="https://www.facebook.com/InsightAcademiaOfficial" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full bg-[#1877F2] hover:bg-blue-600 text-white flex items-center justify-center shadow-xs transition hover:scale-110 cursor-pointer" title="Facebook">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M9 8H6v4h3v12h5V12h3.642L18 8h-4V6.333C14 5.374 14.5 5 15.5 5H18V0h-3.808C10.596 0 9 1.583 9 4.615V8z"/></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
         <!-- END CONTAINER 2: OFFLINE FACULTY -->
 
@@ -7268,6 +7637,7 @@ const html = `<!DOCTYPE html>
     function switchOfflineTeacherPanel(panelId) {
       const sscPanel = document.getElementById('panel-offline-teachers-ssc');
       const hscPanel = document.getElementById('panel-offline-teachers-hsc');
+      const allPanel = document.getElementById('panel-offline-teachers-all');
       const btnSsc = document.getElementById('t-off-filter-ssc');
       const btnHsc = document.getElementById('t-off-filter-hsc');
       const btnAll = document.getElementById('t-off-filter-all');
@@ -7281,15 +7651,18 @@ const html = `<!DOCTYPE html>
       if (panelId === 'ssc') {
         sscPanel.classList.remove('hidden');
         hscPanel.classList.add('hidden');
+        if (allPanel) allPanel.classList.add('hidden');
         btnSsc.className = 't-off-filter-btn px-6 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer';
       } else if (panelId === 'hsc') {
         sscPanel.classList.add('hidden');
         hscPanel.classList.remove('hidden');
+        if (allPanel) allPanel.classList.add('hidden');
         btnHsc.className = 't-off-filter-btn px-6 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer';
       } else {
-        // all: seamlessly show unified all teachers panel without online/offline barrier
-        setTeacherMode('online');
-        switchTeacherPanel('all');
+        sscPanel.classList.add('hidden');
+        hscPanel.classList.add('hidden');
+        if (allPanel) allPanel.classList.remove('hidden');
+        btnAll.className = 't-off-filter-btn px-5 py-3 rounded-2xl bg-emerald-600 text-white font-bold text-xs sm:text-sm shadow-md transition-all cursor-pointer';
       }
     }
 
