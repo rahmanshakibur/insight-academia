@@ -12251,6 +12251,14 @@ const html = `<!DOCTYPE html>
 
   <!-- 1. Animated Door Entrance Modal -->
   <div id="chottoBondhuEntranceModal" onclick="if(event.target===this) closeChottoBondhuEntrance()" class="hidden fixed inset-0 z-[99998] bg-slate-950/85 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-500 cursor-pointer">
+    <!-- Top-Left Green Back Button (মূল ওয়েবসাইটে ফিরে যান) -->
+    <div class="absolute top-4 left-4 sm:top-6 sm:left-6 z-40">
+      <button onclick="closeChottoBondhuEntrance()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-900/40 transition-all flex items-center gap-2 cursor-pointer border border-emerald-400/50">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        <span>মূল ওয়েবসাইটে ফিরে যান</span>
+      </button>
+    </div>
+
     <div class="relative w-full max-w-md flex flex-col items-center">
       
       
@@ -12273,8 +12281,13 @@ const html = `<!DOCTYPE html>
 
           <!-- Speech Bubble directly below character -->
           <div class="door-speech-bubble bg-white/95 text-slate-800 text-xs sm:text-sm font-bold px-4 py-2.5 rounded-2xl shadow-2xl border border-emerald-200 text-center max-w-[290px] pointer-events-auto">
-            <p class="text-emerald-700 font-extrabold text-xs sm:text-sm">ছোট্ট বন্ধু AI</p>
-            <p class="text-slate-900 text-xs sm:text-sm mt-1 font-extrabold leading-snug">
+            <div class="flex items-center justify-between gap-1 mb-1">
+              <span class="text-emerald-700 font-extrabold text-xs sm:text-sm">ছোট্ট বন্ধু AI</span>
+              <button onclick="playRobotGreetingSpeech()" title="ভয়েস পুনরায় শুনুন" class="text-xs px-2 py-0.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 font-bold transition flex items-center gap-1 cursor-pointer">
+                <span>🔊</span> <span>শুনুন</span>
+              </button>
+            </div>
+            <p class="text-slate-900 text-xs sm:text-sm font-extrabold leading-snug">
               "আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!"
             </p>
           </div>
@@ -12586,7 +12599,7 @@ const html = `<!DOCTYPE html>
       // Trigger door swing after 150ms
       setTimeout(() => {
         portal.classList.add('door-open');
-        playRobotGreetingSpeech();
+        setTimeout(playRobotGreetingSpeech, 300);
       }, 150);
 
       // Support pressing 'Enter' key on keyboard to enter studio immediately
@@ -12653,41 +12666,61 @@ const html = `<!DOCTYPE html>
     }
 
     // Lady Robot Bangla Voice Greeting on Entrance Door
-    function playRobotGreetingSpeech() {
-      // 1. Soft futuristic chime
-      try {
-        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
-        osc.frequency.exponentialRampToValueAtTime(880.00, audioCtx.currentTime + 0.12); // A5
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.25);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.25);
-      } catch (e) {}
+    function getBestBanglaVoice() {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices || voices.length === 0) return null;
+      
+      // 1. Prioritize natural / neural female Bengali voices
+      const naturalBangla = voices.find(v => v.lang && (v.lang.startsWith('bn') || v.lang.includes('BD')) && (v.name.includes('Natural') || v.name.includes('Neural') || v.name.includes('Online')));
+      if (naturalBangla) return naturalBangla;
+      
+      // 2. Google Bangla voice
+      const googleBangla = voices.find(v => v.lang && (v.lang.startsWith('bn') || v.lang.includes('BD')) && v.name.includes('Google'));
+      if (googleBangla) return googleBangla;
+      
+      // 3. Any standard bn-BD voice
+      const bdVoice = voices.find(v => v.lang && (v.lang === 'bn-BD' || v.lang === 'bn_BD'));
+      if (bdVoice) return bdVoice;
 
-      // 2. Bangla speech synthesis utterance
+      // 4. Any Bengali voice
+      const anyBangla = voices.find(v => (v.lang && v.lang.startsWith('bn')) || (v.name && (v.name.toLowerCase().includes('bangla') || v.name.toLowerCase().includes('bengali'))));
+      if (anyBangla) return anyBangla;
+      
+      return null;
+    }
+
+    // Pre-cache voices when available
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => {
+        getBestBanglaVoice();
+      };
+    }
+
+    // Lady Robot Bangla Voice Greeting on Entrance Door - Clear & Natural
+    function playRobotGreetingSpeech() {
       try {
         if (!('speechSynthesis' in window)) return;
         window.speechSynthesis.cancel();
 
-        const speechText = 'আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো';
+        const speechText = 'আমি তোমার ছোট্ট বন্ধু, তোমার প্রবলেম আমাকে বলো!';
         const utterance = new SpeechSynthesisUtterance(speechText);
-        utterance.rate = 0.94;
-        utterance.pitch = 1.25; // Sweet friendly female mentor tone
+        
+        // Crisp, natural settings (pitch 1.0 avoids robotic distortion)
+        utterance.rate = 1.0;
+        utterance.pitch = 1.02;
+        utterance.volume = 1.0;
         utterance.lang = 'bn-BD';
 
-        const voices = window.speechSynthesis.getVoices();
-        const banglaVoice = voices.find(v => (v.lang && (v.lang.startsWith('bn') || v.lang.includes('BD') || v.lang.includes('IN'))) || (v.name && (v.name.toLowerCase().includes('bangla') || v.name.toLowerCase().includes('bengali'))));
+        const banglaVoice = getBestBanglaVoice();
         if (banglaVoice) {
           utterance.voice = banglaVoice;
         }
 
-        window.speechSynthesis.speak(utterance);
+        // Small timeout ensures audio subsystem is ready and not clipped
+        setTimeout(() => {
+          window.speechSynthesis.speak(utterance);
+        }, 100);
       } catch (e) {
         console.warn('Robot speech synthesis unavailable:', e);
       }
