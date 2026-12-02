@@ -1,4 +1,5 @@
 {
+  "trailingSlash": false,
   "rewrites": [
     { "source": "/courses", "destination": "/index.html" },
     { "source": "/teachers", "destination": "/index.html" },

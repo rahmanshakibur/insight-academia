@@ -27,10 +27,23 @@
 
 - **Frontend:** Semantic HTML5, Vanilla JavaScript (ES6+), Tailwind CSS
 - **Typography:** Google Fonts (*Hind Siliguri*, *Plus Jakarta Sans*)
-- **Audio & Media:** HTML5 Audio API (Embedded High-Fidelity Voice Greeting)
+- **Audio & Media:** HTML5 Audio API, Organized Static Media (`assets/`)
 - **Security & State:** BroadcastChannel API, LocalStorage Session Watchdog
 - **Backend & Cloud:** Vercel Serverless Functions (`/api/ai-mentor`), Edge CDN
 - **SEO & Web Standards:** Schema.org JSON-LD, Open Graph, Sitemap & Robots.txt
+
+---
+
+## 📁 Project Structure
+
+```text
+insight-academia/
+├── index.html          # Clean Semantic HTML
+├── css/style.css       # Master Stylesheet & Animations
+├── js/                 # Modular JavaScript (app, auth-security, courses-admin, chotto-bondhu)
+├── assets/             # Categorized Images (teachers, books, banners, gallery, avatars, logo) & Audio
+└── api/ai-mentor.js    # Vercel Serverless Endpoint
+```
 
 ---
 

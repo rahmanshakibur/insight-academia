@@ -2,14 +2,20 @@
 *
 .*
 
-# Whitelist Core Production Web App Files
+# Whitelist Core Production Files
 !index.html
-!insight_academia_multipage.html
-!build_clean_site.js
 !server.js
 !vercel.json
 !README.md
 !.gitignore
+
+# Whitelist Modular Stylesheets, Scripts & Media Assets
+!css/
+!css/**
+!js/
+!js/**
+!assets/
+!assets/**
 
 # Whitelist Web Standards, PWA Icons & SEO
 !robots.txt

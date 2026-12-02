@@ -1,0 +1,374 @@
+/* ==========================================================================
+   Insight Academia - Master Stylesheet
+   ========================================================================== */
+
+/* --- Core UI, Transitions & Chotto Bondhu Animations --- */
+body { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; -webkit-user-select: none; user-select: none; }
+input, textarea { -webkit-user-select: text; user-select: text; }
+
+#policyModalBox {
+  font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+}
+#policyModalBox p,
+#policyModalBox li {
+  font-size: 13.5px;
+  line-height: 1.8;
+}
+@media (min-width: 640px) {
+  #policyModalBox p,
+  #policyModalBox li {
+    font-size: 14.5px;
+  }
+}
+
+.page-section {
+  display: none;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+}
+.page-section.active {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes floatWatermark {
+  0% { transform: translate(15px, 20px); }
+  25% { transform: translate(220px, 50px); }
+  50% { transform: translate(140px, 140px); }
+  75% { transform: translate(300px, 80px); }
+  100% { transform: translate(15px, 20px); }
+}
+.watermark-animated {
+  animation: floatWatermark 18s ease-in-out infinite alternate;
+}
+
+.hero-glow {
+  background: radial-gradient(circle at 50% 20%, rgba(0, 102, 255, 0.07) 0%, rgba(248, 250, 252, 0) 70%);
+}
+
+/* Green Glow Highlight Effect for Developer Md. Sakibur Rahman Card */
+@keyframes sakibGreenPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.4), 0 0 35px rgba(16, 185, 129, 0.75), 0 0 65px rgba(16, 185, 129, 0.4);
+    border-color: #10B981 !important;
+    transform: scale(1.025);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.6), 0 0 50px rgba(16, 185, 129, 0.95), 0 0 85px rgba(16, 185, 129, 0.65);
+    border-color: #059669 !important;
+    transform: scale(1.035);
+  }
+}
+.sakib-card-glow {
+  border: 3px solid #10B981 !important;
+  animation: sakibGreenPulse 1.8s infinite ease-in-out !important;
+  position: relative !important;
+  z-index: 20 !important;
+  transition: all 0.5s ease-in-out !important;
+}
+
+/* Hourglass Sand / Silicon Trickle Animation */
+@keyframes sandTrickle {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -24; }
+}
+.sand-stream {
+  stroke-dasharray: 4, 3;
+  animation: sandTrickle 0.4s linear infinite;
+}
+@keyframes fallGrain1 {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(22px); opacity: 0; }
+}
+@keyframes fallGrain2 {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(20px); opacity: 0; }
+}
+.grain-1 {
+  animation: fallGrain1 0.55s cubic-bezier(0.4, 0, 1, 1) infinite;
+}
+.grain-2 {
+  animation: fallGrain2 0.7s cubic-bezier(0.4, 0, 1, 1) infinite 0.2s;
+}
+.grain-3 {
+  animation: fallGrain1 0.6s cubic-bezier(0.4, 0, 1, 1) infinite 0.35s;
+}
+@keyframes bottomMoundPulse {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.08); }
+}
+.bottom-mound {
+  transform-origin: bottom center;
+  animation: bottomMoundPulse 2s ease-in-out infinite;
+}
+@keyframes topSandShift {
+  0%, 100% { transform: scaleY(1); opacity: 0.95; }
+  50% { transform: scaleY(0.96); opacity: 0.85; }
+}
+.top-sand {
+  transform-origin: top center;
+  animation: topSandShift 2.5s ease-in-out infinite;
+}
+@keyframes splashImpact {
+  0% { transform: scale(0.6); opacity: 0.9; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+.splash-point {
+  transform-origin: 32px 58.5px;
+  animation: splashImpact 0.7s ease-out infinite;
+}
+@keyframes hourglassPulseGlow {
+  0%, 100% { box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.25), inset 0 2px 4px rgba(255, 255, 255, 0.8); }
+  50% { box-shadow: 0 14px 30px -4px rgba(245, 158, 11, 0.45), inset 0 2px 6px rgba(255, 255, 255, 0.95); }
+}
+.hourglass-glow-badge {
+  animation: hourglassPulseGlow 3s ease-in-out infinite;
+}
+
+/* ========================================================
+   ⭐ CHOTTO BONDHU (AI MENTOR & SOLVER) STYLES ⭐
+   White & Asmani (Sky Blue) Color Palette
+   ======================================================== */
+:root {
+  --asmani-50: #f0f9ff;
+  --asmani-100: #e0f2fe;
+  --asmani-200: #bae6fd;
+  --asmani-400: #38bdf8;
+  --asmani-500: #0ea5e9;
+  --asmani-600: #0284c7;
+  --asmani-700: #0369a1;
+}
+
+/* 3D Door Entrance Scene */
+.door-scene {
+  perspective: 1200px;
+}
+.door-frame {
+  position: relative;
+  transform-style: preserve-3d;
+}
+.door-panel-left {
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: perspective(1200px) rotateY(0deg);
+}
+.door-panel-right {
+  transform-origin: right center;
+  transition: transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform: perspective(1200px) rotateY(0deg);
+}
+.door-open .door-panel-left {
+  transform: perspective(1200px) rotateY(-112deg);
+}
+.door-open .door-panel-right {
+  transform: perspective(1200px) rotateY(112deg);
+}
+.door-burst-glow {
+  opacity: 0;
+  transition: opacity 0.8s 0.2s ease-in-out;
+}
+.door-open .door-burst-glow {
+  opacity: 1;
+}
+.door-avatar-kid {
+  opacity: 0;
+  transform: scale(0.85) translateY(20px);
+  transition: all 0.7s 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.door-open .door-avatar-kid {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.door-speech-bubble {
+  opacity: 0;
+  transform: scale(0.8) translateY(10px);
+  transition: all 0.5s 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.door-open .door-speech-bubble {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+/* Avatar Animations */
+@keyframes kidWaveHand {
+  0% { transform: rotate(0deg); }
+  50% { transform: rotate(18deg); }
+  100% { transform: rotate(-8deg); }
+}
+@keyframes kidBeckonArm {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-12deg) translateY(-4px) translateX(2px);
+  }
+  60% {
+    transform: rotate(5deg) translateY(1px) translateX(-1px);
+  }
+  80% {
+    transform: rotate(-8deg) translateY(-2px);
+  }
+}
+.kid-beckon-arm {
+  transform-origin: 20% 90%;
+  animation: kidBeckonArm 2.2s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+.kid-waving-arm {
+  transform-origin: bottom left;
+  animation: kidWaveHand 0.8s infinite alternate ease-in-out;
+}
+@keyframes kidGentleFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.kid-float {
+  animation: kidGentleFloat 2.5s ease-in-out infinite;
+}
+/* 3D Cute Female Avatar Waving & Gentle Hover Animation */
+@keyframes femaleAvatarWave {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(4deg) translateY(-4px);
+  }
+  40% {
+    transform: rotate(-4deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(5deg) translateY(-4px);
+  }
+  80% {
+    transform: rotate(-2deg) translateY(-1px);
+  }
+}
+.female-avatar-waving, .lady-robot-waving {
+  transform-origin: 50% 82%;
+  animation: femaleAvatarWave 1.8s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+}
+@keyframes burstPulse {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.08); opacity: 1; }
+}
+.burst-pulse {
+  animation: burstPulse 2s ease-in-out infinite alternate;
+}
+
+/* Custom Scrollbar for Studio */
+#chottoBondhuChatScroll::-webkit-scrollbar {
+  width: 6px;
+}
+#chottoBondhuChatScroll::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+#chottoBondhuChatScroll::-webkit-scrollbar-thumb {
+  background: #bae6fd;
+  border-radius: 9999px;
+}
+#chottoBondhuChatScroll::-webkit-scrollbar-thumb:hover {
+  background: #38bdf8;
+}
+
+/* Formula & Code Card Styles */
+.chotto-solution-box {
+  background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 100%);
+  border: 1px solid #bae6fd;
+}
+
+
+/* --- Offline Section Marquee & Watermark Styles --- */
+/* Infinite teacher marquee loop animation */
+@keyframes offlineTeacherMarquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.offline-marquee-container {
+  overflow: hidden;
+  width: 100%;
+  position: relative;
+  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+}
+@keyframes watermarkCornerPatrol {
+  0%, 15% {
+    top: 5%;
+    left: 4%;
+    opacity: 0.10;
+  }
+  18%, 33% {
+    top: 6%;
+    left: 68%;
+    opacity: 0.08;
+  }
+  36%, 51% {
+    top: 83%;
+    left: 66%;
+    opacity: 0.11;
+  }
+  54%, 69% {
+    top: 83%;
+    left: 4%;
+    opacity: 0.09;
+  }
+  72%, 87% {
+    top: 46%;
+    left: 70%;
+    opacity: 0.10;
+  }
+  90%, 98% {
+    top: 46%;
+    left: 4%;
+    opacity: 0.08;
+  }
+  100% {
+    top: 5%;
+    left: 4%;
+    opacity: 0.10;
+  }
+}
+
+.watermark-corner-badge {
+  position: absolute;
+  font-size: 10px;
+  line-height: 1.2;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(0, 0, 0, 0.15);
+  color: rgba(255, 255, 255, 0.40);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  animation: watermarkCornerPatrol 26s ease-in-out infinite;
+  transition: opacity 0.5s ease;
+}
+.watermark-float {
+  animation: watermarkCornerPatrol 26s ease-in-out infinite;
+}
+
+.offline-marquee-track {
+  display: flex;
+  gap: 1rem;
+  width: max-content;
+  animation: offlineTeacherMarquee 38s linear infinite;
+}
+.offline-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Custom scrollbar for mobile pill overflow */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

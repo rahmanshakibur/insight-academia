@@ -115,10 +115,10 @@ const server = http.createServer((req, res) => {
   }
 
   // --- STATIC FILE SERVING ---
-  let filePath = path.join(dir, cleanUrl === '/' ? 'insight_academia_multipage.html' : cleanUrl);
+  let filePath = path.join(dir, cleanUrl === '/' ? 'index.html' : cleanUrl);
 
   if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    filePath = path.join(dir, 'insight_academia_multipage.html');
+    filePath = path.join(dir, 'index.html');
   }
 
   const ext = path.extname(filePath).toLowerCase();
@@ -129,7 +129,13 @@ const server = http.createServer((req, res) => {
     '.json': 'application/json',
     '.png': 'image/png',
     '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
     '.svg': 'image/svg+xml',
+    '.ico': 'image/x-icon',
+    '.mp3': 'audio/mpeg',
+    '.xml': 'application/xml',
+    '.txt': 'text/plain; charset=utf-8',
     '.ttf': 'font/ttf',
     '.woff': 'font/woff',
     '.woff2': 'font/woff2'
