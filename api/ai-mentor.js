@@ -48,10 +48,17 @@ module.exports = async (req, res) => {
     let responseText = null;
     let usedModel = null;
     let geminiErrorMsg = null;
+    const geminiErrors = [];
 
-    // 1. Primary Engine: Google Gemini API (Try active Gemini models in priority order)
+    // 1. Primary Engine: Google Gemini API (Try active Gemini models & auto-discover if needed)
     if (apiKey) {
-      const geminiModels = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.0-flash-lite'];
+      const candidateModels = [
+        'gemini-2.5-flash',
+        'gemini-3.5-flash-lite',
+        'gemini-2.5-flash-lite',
+        'gemini-2.5-pro',
+        'gemini-2.0-flash'
+      ];
       const parts = [];
       if (image) {
         const cleanBase64 = image.includes('base64,') ? image.split('base64,')[1] : image;
@@ -73,34 +80,68 @@ module.exports = async (req, res) => {
         generationConfig: { temperature: 0.4, topP: 0.95, maxOutputTokens: 4096 }
       };
 
-      for (const modelName of geminiModels) {
-        try {
-          const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
-          const gRes = await fetch(geminiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(geminiPayload)
-          });
+      async function tryGeminiModel(modelName) {
+        const cleanName = modelName.replace(/^models\//, '');
+        const geminiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${cleanName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+        const gRes = await fetch(geminiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(geminiPayload)
+        });
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          const cand = gData.candidates && gData.candidates[0];
+          const gParts = cand && cand.content && cand.content.parts;
+          const gText = Array.isArray(gParts) ? gParts.map(p => p.text || '').join('\n').trim() : '';
+          if (gText.length > 0) {
+            responseText = gText;
+            usedModel = cleanName;
+            return true;
+          }
+          geminiErrors.push(`${cleanName}: empty candidates`);
+        } else {
+          const errBody = await gRes.text();
+          geminiErrors.push(`${cleanName} HTTP ${gRes.status}: ${errBody.slice(0, 140)}`);
+        }
+        return false;
+      }
 
-          if (gRes.ok) {
-            const gData = await gRes.json();
-            const cand = gData.candidates && gData.candidates[0];
-            const gParts = cand && cand.content && cand.content.parts;
-            const gText = Array.isArray(gParts) ? gParts.map(p => p.text || '').join('\n').trim() : '';
-            if (gText.length > 0) {
-              responseText = gText;
-              usedModel = modelName;
-              break;
+      for (const modelName of candidateModels) {
+        try {
+          if (await tryGeminiModel(modelName)) break;
+        } catch (geminiErr) {
+          geminiErrors.push(`${modelName}: ${geminiErr.message}`);
+        }
+      }
+
+      // Dynamic model discovery fallback if hardcoded names all failed
+      if (!responseText) {
+        try {
+          const listRes = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(apiKey)}`);
+          if (listRes.ok) {
+            const listData = await listRes.json();
+            const avail = (listData.models || [])
+              .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+              .map(m => (m.name || '').replace(/^models\//, ''))
+              .filter(n => n.includes('flash') && !candidateModels.includes(n));
+            for (const dynModel of avail.slice(0, 4)) {
+              try {
+                if (await tryGeminiModel(dynModel)) break;
+              } catch (e) {
+                geminiErrors.push(`${dynModel}: ${e.message}`);
+              }
             }
           } else {
-            const errBody = await gRes.text();
-            geminiErrorMsg = `${modelName} HTTP ${gRes.status}: ${errBody.slice(0, 180)}`;
-            console.warn('Gemini attempt failed:', geminiErrorMsg);
+            geminiErrors.push(`listModels HTTP ${listRes.status}`);
           }
-        } catch (geminiErr) {
-          geminiErrorMsg = geminiErr.message;
-          console.warn(`Gemini ${modelName} error:`, geminiErr.message);
+        } catch (listErr) {
+          geminiErrors.push(`listModels: ${listErr.message}`);
         }
+      }
+
+      if (!responseText && geminiErrors.length > 0) {
+        geminiErrorMsg = geminiErrors.join(' | ');
+        console.warn('Gemini attempts failed:', geminiErrorMsg);
       }
     } else {
       geminiErrorMsg = 'GEMINI_API_KEY is not configured';
