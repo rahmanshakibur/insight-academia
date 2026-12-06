@@ -46,6 +46,10 @@ function handleDoorModalKeydown(e) {
 
 function closeChottoBondhuEntrance() {
   clearTimeout(chottoEntranceTimer);
+  if (chottoGreetingAudio) {
+    chottoGreetingAudio.pause();
+    chottoGreetingAudio.currentTime = 0;
+  }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const entranceModal = document.getElementById('chottoBondhuEntranceModal');
   if (entranceModal) entranceModal.classList.add('hidden');
@@ -53,6 +57,10 @@ function closeChottoBondhuEntrance() {
 
 function enterChottoBondhuStudioImmediately() {
   clearTimeout(chottoEntranceTimer);
+  if (chottoGreetingAudio) {
+    chottoGreetingAudio.pause();
+    chottoGreetingAudio.currentTime = 0;
+  }
   if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   const entranceModal = document.getElementById('chottoBondhuEntranceModal');
   const studioModal = document.getElementById('chottoBondhuStudioModal');
@@ -477,9 +485,11 @@ async function sendChottoBondhuMessage() {
   const typingId = appendTypingIndicatorToUI();
 
   try {
-            // 1. Try calling the Vercel Serverless API (/api/ai-mentor)
+    // 1. Try calling the Vercel Serverless API (/api/ai-mentor) with Google Gemini API
     const customApiKey = localStorage.getItem('ia_chotto_gemini_key') || '';
     let aiResultText = null;
+    let usedGeminiModel = false;
+    let activeModelLabel = 'ছোট্ট বন্ধু AI Verified';
 
     try {
       const apiRes = await fetch('/api/ai-mentor', {
@@ -497,16 +507,52 @@ async function sendChottoBondhuMessage() {
         const data = await apiRes.json();
         if (data.success && data.text) {
           aiResultText = data.text;
+          usedGeminiModel = Boolean(data.isGemini);
+          if (usedGeminiModel) {
+            activeModelLabel = 'Gemini AI Verified';
+          }
         }
       }
     } catch (apiErr) {
-      console.warn('Vercel API route not reachable, trying client AI fallback.');
+      console.warn('Vercel API route not reachable, checking direct Gemini / client AI fallback.');
     }
 
-    // 2. Direct browser AI fallback (Pollinations AI) if Vercel API returned no text
+    // 1b. Direct browser Gemini API call if user saved customApiKey & /api/ai-mentor wasn't reachable (e.g., localhost file)
+    if (!aiResultText && customApiKey) {
+      try {
+        const gParts = [];
+        if (imageObj && imageObj.dataUrl) {
+          const cleanB64 = imageObj.dataUrl.includes('base64,') ? imageObj.dataUrl.split('base64,')[1] : imageObj.dataUrl;
+          gParts.push({ inlineData: { mimeType: imageObj.type || 'image/jpeg', data: cleanB64 } });
+        }
+        gParts.push({ text: (text || 'এই প্রশ্নের নির্ভুল ও সহজ সমাধান বুঝিয়ে দাও।') + '\n\n(সূত্র লিখতে অবশ্যই $...$ ও $$...$$ ব্যবহার করবে, [ ... ] ব্যবহার করবে না।)' });
+        const directRes = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(customApiKey), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: gParts }],
+            generationConfig: { temperature: 0.4, maxOutputTokens: 4096 }
+          })
+        });
+        if (directRes.ok) {
+          const gData = await directRes.json();
+          const cParts = gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts;
+          const gTxt = Array.isArray(cParts) ? cParts.map(p => p.text || '').join('\n').trim() : '';
+          if (gTxt) {
+            aiResultText = gTxt;
+            usedGeminiModel = true;
+            activeModelLabel = 'Gemini AI Verified';
+          }
+        }
+      } catch (directErr) {
+        console.warn('Direct Gemini call failed:', directErr);
+      }
+    }
+
+    // 2. Direct browser AI fallback (Pollinations AI) if Gemini API returned no text
     if (!aiResultText) {
       try {
-        const systemPrompt = "তুমি ইনসাইট একাডেমিয়ার বন্ধুসুলভ এআই মেন্টর 'ছোট্ট বন্ধু'। তুমি যেকোনো প্রশ্ন (গণিত, আইসিটি, বিজ্ঞান, পদার্থবিজ্ঞান, প্রোগ্রামিং, কম্পিউটার আর্কিটেকচার, বা সাধারণ জ্ঞান)-এর সহজ, প্রাঞ্জল ও আকর্ষণীয় বাংলায় উত্তর দাও।";
+        const systemPrompt = "তুমি ইনসাইট একাডেমিয়ার বন্ধুসুলভ এআই মেন্টর 'ছোট্ট বন্ধু'। তুমি যেকোনো প্রশ্ন (গণিত, পদার্থবিজ্ঞান, হিসাববিজ্ঞান, আইসিটি, বিজ্ঞান, ইংরেজি বা সাধারণ জ্ঞান)-এর সহজ, নির্ভুল বাংলায় উত্তর দাও। প্রতিটি সূত্র অবশ্যই $...$ (ইনলাইন) বা $$...$$ (ডিসপ্লে) ফরম্যাটে লিখবে; কখনো [ ... ] ব্যবহার করবে না এবং টাকার অঙ্কে $ চিহ্ন না দিয়ে 'টাকা' বা '৳' লিখবে।";
         const fullPrompt = [systemPrompt, 'শিক্ষার্থীর প্রশ্ন: ' + text, 'উত্তর:'].join(String.fromCharCode(10) + String.fromCharCode(10));
         const polRes = await fetch('https://text.pollinations.ai/' + encodeURIComponent(fullPrompt) + '?model=openai');
         if (polRes.ok) {
@@ -527,7 +573,7 @@ async function sendChottoBondhuMessage() {
 
     // Remove typing indicator and render AI message
     removeTypingIndicator(typingId);
-    appendAiMessageToUI(aiResultText);
+    appendAiMessageToUI(aiResultText, activeModelLabel);
     recordMessageInSession('ai', aiResultText, null);
 
   } catch (err) {
@@ -583,7 +629,7 @@ function removeTypingIndicator(typingId) {
 
 let chottoAiMessagesStore = [];
 
-function appendAiMessageToUI(aiText) {
+function appendAiMessageToUI(aiText, badgeLabel) {
   if ('speechSynthesis' in window) {
     window.speechSynthesis.cancel();
   }
@@ -597,6 +643,7 @@ function appendAiMessageToUI(aiText) {
   aiRow.className = 'flex gap-3 items-start';
 
   const formattedHtml = formatAiSolutionMarkdown(aiText);
+  const badgeText = badgeLabel || 'ছোট্ট বন্ধু AI Verified';
 
   aiRow.innerHTML = '<img src="' + SAKIB_AVATAR_B64 + '" class="w-8 h-8 rounded-full object-cover border border-sky-300 shrink-0 shadow-sm mt-1" />' +
     '<div class="flex-1 max-w-[90%] sm:max-w-2xl">' +
@@ -606,7 +653,7 @@ function appendAiMessageToUI(aiText) {
     '<div class="flex items-center gap-3 mt-1.5 px-2 text-[11px] font-semibold text-slate-400">' +
     '<button onclick="copyChottoAiByIndex(' + msgIdx + ')" class="hover:text-sky-600 transition flex items-center gap-1 cursor-pointer"><span>📋</span><span>কপি করুন</span></button>' +
     '<span>•</span>' +
-    '<span class="text-emerald-700 font-bold">ছোট্ট বন্ধু AI Verified</span>' +
+    '<span class="text-emerald-700 font-bold">' + escapeHtml(badgeText) + '</span>' +
     '</div>' +
     '</div>';
   list.appendChild(aiRow);
@@ -644,17 +691,111 @@ function escapeForAttr(str) {
   return (str || '').split('"').join('&quot;').split(String.fromCharCode(10)).join(' ');
 }
 
-// Markdown & Solution Card Formatter
+// Markdown, KaTeX Math & Solution Card Formatter
+function renderLatexWithKatex(tex, displayMode) {
+  const cleanTex = (tex || '').trim();
+  if (window.katex && typeof window.katex.renderToString === 'function') {
+    try {
+      const rendered = window.katex.renderToString(cleanTex, {
+        displayMode: Boolean(displayMode),
+        throwOnError: false,
+        strict: false
+      });
+      return displayMode
+        ? '<div class="chotto-math-block">' + rendered + '</div>'
+        : '<span class="chotto-math-inline">' + rendered + '</span>';
+    } catch (e) {
+      console.warn('KaTeX render fallback:', e);
+    }
+  }
+  return displayMode
+    ? '<div class="chotto-math-block font-mono text-xs text-emerald-900">' + escapeHtml(cleanTex) + '</div>'
+    : '<code class="font-mono text-emerald-800">' + escapeHtml(cleanTex) + '</code>';
+}
+
 function formatAiSolutionMarkdown(text) {
   if (!text) return '';
+  let work = String(text).replace(/\r\n/g, '\n');
+
+  // 1. Protect fenced code blocks & inline code so '$' or '\' inside code is never treated as math
+  const codeStore = [];
+  work = work.replace(/```[\s\S]*?```/g, (m) => {
+    const idx = codeStore.length;
+    codeStore.push(m);
+    return 'XCHOTTOCODE' + idx + 'X';
+  });
+  work = work.replace(/`[^`\n]+`/g, (m) => {
+    const idx = codeStore.length;
+    codeStore.push(m);
+    return 'XCHOTTOCODE' + idx + 'X';
+  });
+
+  // 2. Extract and protect Display & Inline Math BEFORE marked.parse() strips backslashes
+  const mathStore = [];
+  const pushMath = (tex, display) => {
+    const idx = mathStore.length;
+    mathStore.push({ tex, display });
+    return 'XCHOTTOMATH' + idx + 'X';
+  };
+
+  // Display math: $$ ... $$
+  work = work.replace(/\$\$([\s\S]+?)\$\$/g, (_, tex) => pushMath(tex, true));
+
+  // Display math: \[ ... \]
+  work = work.replace(/\\\[([\s\S]+?)\\\]/g, (_, tex) => pushMath(tex, true));
+
+  // Recover malformed/stripped square-bracket LaTeX like [ \sin^2\theta+\cos^2\theta=1 ] or [\frac{d}{dx}...]
+  work = work.replace(/\[\s*([^\[\]]*?\\(?:frac|sqrt|sum|int|binom|sin|cos|tan|cot|sec|csc|log|ln|theta|alpha|beta|gamma|delta|Delta|lambda|mu|pi|sigma|omega|Omega|vec|hat|bar|dot|text|mathrm|left|right|times|div|pm|mp|cdot|approx|neq|leq|geq|infty|partial|nabla|implies|iff|rightarrow|to)[^\[\]]*?)\s*\](?!\()/g, (_, tex) => pushMath(tex, true));
+
+  // Inline math: \( ... \)
+  work = work.replace(/\\\(([\s\S]+?)\\\)/g, (_, tex) => pushMath(tex, false));
+
+  // Inline math: $ ... $ (single-line, avoiding standalone currency like $50 or $50.00)
+  work = work.replace(/(^|[^\\])\$(?!\s)([^$\n]+?)(?<!\s)\$/g, (full, prefix, tex) => {
+    if (/^\d+(?:[.,]\d+)?$/.test(tex.trim())) return full;
+    return prefix + pushMath(tex, false);
+  });
+
+  // 3. Parse Markdown cleanly
+  let htmlOut = '';
   if (window.marked && typeof window.marked.parse === 'function') {
     try {
-      return window.marked.parse(text);
-    } catch (e) {}
+      htmlOut = window.marked.parse(work, { breaks: true, gfm: true });
+    } catch (e) {
+      htmlOut = escapeHtml(work).split('\n').join('<br>');
+    }
+  } else {
+    htmlOut = escapeHtml(work).split('\n').join('<br>');
   }
-  var formatted = escapeHtml(text);
-  formatted = formatted.split(String.fromCharCode(10)).join('<br>');
-  return formatted;
+
+  // 4. Restore protected code blocks via marked/escaping
+  htmlOut = htmlOut.replace(/XCHOTTOCODE(\d+)X/g, (_, idxStr) => {
+    const rawCode = codeStore[Number(idxStr)] || '';
+    if (window.marked && typeof window.marked.parse === 'function') {
+      try {
+        return rawCode.startsWith('```')
+          ? window.marked.parse(rawCode)
+          : window.marked.parseInline(rawCode);
+      } catch (e) {}
+    }
+    return '<code>' + escapeHtml(rawCode) + '</code>';
+  });
+
+  // 5. Restore Math Expressions via KaTeX
+  // Strip wrapping <p>...</p> when a display math block is alone in a paragraph
+  htmlOut = htmlOut.replace(/<p>\s*XCHOTTOMATH(\d+)X\s*<\/p>/g, (full, idxStr) => {
+    const item = mathStore[Number(idxStr)];
+    if (!item) return full;
+    return item.display
+      ? renderLatexWithKatex(item.tex, true)
+      : '<p>' + renderLatexWithKatex(item.tex, false) + '</p>';
+  });
+  htmlOut = htmlOut.replace(/XCHOTTOMATH(\d+)X/g, (_, idxStr) => {
+    const item = mathStore[Number(idxStr)];
+    return item ? renderLatexWithKatex(item.tex, item.display) : '';
+  });
+
+  return htmlOut;
 }
 
 // Voice Narration
