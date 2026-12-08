@@ -257,10 +257,10 @@ const sscEnglishCourseVideos = [
     id: 'eng_03',
     paperGroup: 'paper2',
     paperName: 'English 2nd Paper',
-    title: 'মাত্র ১০টি Rules শিখলেই Right Form of Verbs Complete! 🔥',
+    title: 'যেভাবে পড়লে Right Form of Verbs-এ ১০/১০ পাওয়া যাবে! | SSC 27 & 28',
     subTitle: 'লেকচার ০৩ • ৩২ মিনিট',
     teacher: 'রাজীব ভাই (University of Dhaka, MBA)',
-    youtubeId: 'HgjSlUIyFD4',
+    youtubeId: 'DBqvNuUdSnA',
     duration: '৩২ মিনিট',
     sheet: 'Right_Form_Of_Verbs_Top_Rules.pdf'
   },
