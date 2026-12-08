@@ -762,7 +762,7 @@ function playClassVideo(videoId, title) {
   updateWatermarkEmail(userEmail);
 
   if (titleEl) titleEl.innerText = title || 'ফ্রি ক্লাস প্রিভিউ • Insight Academia';
-  iframe.src = 'https://www.youtube.com/embed/' + videoId;
+  iframe.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?rel=0&playsinline=1';
 
   modal.classList.remove('opacity-0', 'pointer-events-none');
   if (box) {
