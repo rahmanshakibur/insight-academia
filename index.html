@@ -6465,17 +6465,17 @@
   <!-- 🎬 SECURE CLASS VIDEO PLAYER MODAL WITH WATERMARK -->
   <!-- ============================================== -->
   <div id="classVideoModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 backdrop-blur-md opacity-0 pointer-events-none transition-opacity duration-300 p-2 sm:p-4">
-    <div class="bg-slate-900 rounded-3xl border border-slate-800 shadow-2xl max-w-4xl w-full overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[94vh]" id="classVideoModalBox">
+    <div class="bg-gradient-to-br from-white via-sky-50 to-sky-100 rounded-3xl border border-sky-200/90 shadow-2xl max-w-4xl w-full overflow-hidden transform scale-95 transition-transform duration-300 flex flex-col max-h-[94vh]" id="classVideoModalBox">
       
       <!-- Video Header -->
-      <div class="flex items-center justify-between px-5 py-3.5 bg-slate-900 border-b border-slate-800">
+      <div class="flex items-center justify-between px-5 py-3.5 bg-gradient-to-r from-white via-sky-50 to-sky-100 border-b border-sky-200/80">
         <div class="flex items-center gap-2.5 overflow-hidden">
-          <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse shrink-0"></span>
-          <h3 id="classVideoTitle" class="text-xs sm:text-sm font-bold text-white truncate">
+          <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse shrink-0"></span>
+          <h3 id="classVideoTitle" class="text-xs sm:text-sm font-bold text-slate-900 truncate">
             ক্লাস প্রিভিউ • Insight Academia
           </h3>
         </div>
-        <button onclick="closeClassVideoModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-700 flex items-center justify-center transition cursor-pointer shrink-0">
+        <button onclick="closeClassVideoModal()" class="w-8 h-8 rounded-full bg-white text-slate-600 hover:text-sky-700 hover:bg-sky-100 border border-sky-200/80 shadow-xs flex items-center justify-center transition cursor-pointer shrink-0">
           ✕
         </button>
       </div>
@@ -6495,8 +6495,8 @@
       </div>
 
       <!-- Video Modal Footer / Info -->
-      <div class="px-5 py-3 bg-slate-900 border-t border-slate-800 flex items-center justify-end gap-3 text-xs text-slate-400">
-        <button onclick="closeClassVideoModal(); navigateTo('courses')" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+      <div class="px-5 py-3 bg-gradient-to-r from-sky-100 via-sky-50 to-white border-t border-sky-200/80 flex items-center justify-end gap-3 text-xs text-slate-600">
+        <button onclick="closeClassVideoModal(); navigateTo('courses')" class="bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold px-5 py-2 rounded-xl shadow-md shadow-sky-500/25 transition cursor-pointer">
           সম্পূর্ণ কোর্সে ভর্তি হোন ➔
         </button>
       </div>
