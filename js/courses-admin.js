@@ -351,7 +351,7 @@ function renderSSCEnglishVideos() {
     return '<div data-vid="' + v.id + '" onclick="openSSCEnglishVideoWatchModal(this.dataset.vid)" class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-emerald-400 transition-all duration-300 flex flex-col justify-between group cursor-pointer">' +
       '<div>' +
         '<div class="relative aspect-video bg-slate-950 p-6 flex flex-col items-center justify-center text-center text-white overflow-hidden">' +
-          '<img src="https://img.youtube.com/vi/' + v.youtubeId + '/mqdefault.jpg" alt="' + v.title + '" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500" />' +
+          '<img src="https://img.youtube.com/vi/' + v.youtubeId + '/mqdefault.jpg?v=20261208" alt="' + v.title + '" class="absolute inset-0 w-full h-full object-cover opacity-50 group-hover:opacity-70 group-hover:scale-105 transition-all duration-500" />' +
           '<div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/60 to-transparent"></div>' +
           '<div class="w-11 h-11 rounded-full bg-white/10 group-hover:bg-white/20 text-white flex items-center justify-center text-lg mb-2.5 backdrop-blur-xs transition shadow-sm z-10">' +
             '▶' +
