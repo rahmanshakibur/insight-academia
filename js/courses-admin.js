@@ -201,7 +201,7 @@ function renderSSCMathVideos() {
     return '<div data-vid="' + v.id + '" onclick="openSSCMathVideoWatchModal(this.dataset.vid)" class="bg-white rounded-3xl border border-slate-200/90 overflow-hidden shadow-xs hover:shadow-xl hover:border-blue-400 transition-all duration-300 flex flex-col justify-between group cursor-pointer">' +
       '<div>' +
         '<div class="relative aspect-video bg-slate-950 flex items-center justify-center text-white overflow-hidden">' +
-          '<img src="https://img.youtube.com/vi/' + v.youtubeId + '/hqdefault.jpg" alt="' + v.title + '" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />' +
+          '<img src="https://img.youtube.com/vi/' + v.youtubeId + '/hqdefault.jpg?v=20261208" alt="' + v.title + '" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />' +
           '<div class="w-12 h-12 rounded-full bg-black/40 group-hover:bg-blue-600/90 text-white flex items-center justify-center text-lg backdrop-blur-xs transition-all duration-300 shadow-md z-10">' +
             '▶' +
           '</div>' +
