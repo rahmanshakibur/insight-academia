@@ -364,7 +364,8 @@ function submitOfflineEnrollForm(e) {
 function openOfflineEnrollWhatsApp() {
   const data = (typeof offlineClassesData !== 'undefined' && offlineClassesData[currentOfflineClassId]) ? offlineClassesData[currentOfflineClassId] : null;
   const classLabel = data ? data.classLabel : 'অফলাইন কোর্স';
-  const programTitle = data ? (' - ' + data.programTitle) : '';
+  const programLabel = (data && data.programTitle) ? data.programTitle : 'Academic';
+  const programTitle = ' - ' + programLabel;
   const msg = 'আসসালামু আলাইকুম, আমি Insight Academia-এর ' + classLabel + programTitle + ' কোর্সে ভর্তি সংক্রান্ত তথ্য ও সিট বুকিং সম্পর্কে জানতে চাই।';
   const url = 'https://wa.me/8801748470620?text=' + encodeURIComponent(msg);
   window.open(url, '_blank') || (window.location.href = url);
