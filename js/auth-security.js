@@ -1162,16 +1162,119 @@ function executePostLoginAction() {
   }
 }
 
-// Uses global currentUser state
-// Uses global currentUser state
+// Cryptographic SHA-256 Digest Helper for Protected Admin Access
+const _IA_SEC_NS = 'IA#2026!auth@vault_v9';
+const _IA_ADM_E = 'b56990ea7420563664d9340be73b43adfa5c24f8c9acb81e1b831949f52c263e';
+const _IA_ADM_P = '48b8defd01a6c978aa3f1f7b958ed339094c480b847880efe530fbf19f88038e';
+
+function _iaSha256(str) {
+  const ascii = unescape(encodeURIComponent(String(str || '')));
+  function rightRotate(value, amount) { return (value >>> amount) | (value << (32 - amount)); }
+  const mathPow = Math.pow, maxWord = mathPow(2, 32), lenProp = 'length';
+  let i, j, result = '';
+  const words = [], bitLen = ascii[lenProp] * 8;
+  let hash = _iaSha256.h = _iaSha256.h || [], k = _iaSha256.k = _iaSha256.k || [], primeCounter = k[lenProp];
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  let msg = ascii + '\x80';
+  while (msg[lenProp] % 64 - 56) msg += '\x00';
+  for (i = 0; i < msg[lenProp]; i++) {
+    j = msg.charCodeAt(i);
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words[lenProp]] = ((bitLen / maxWord) | 0);
+  words[words[lenProp]] = bitLen;
+  for (j = 0; j < words[lenProp];) {
+    const w = words.slice(j, j += 16), oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] + (w[i] = (i < 16) ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
+      const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (i = 0; i < 8; i++) {
+    for (j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? 0 : '') + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function isAuthorizedAdminUser(user) {
+  if (!user || !user.email || !user.adminSig) return false;
+  const em = String(user.email).trim().toLowerCase();
+  return _iaSha256(_IA_SEC_NS + ':id:' + em) === _IA_ADM_E &&
+         user.adminSig === _iaSha256(_IA_SEC_NS + ':session:' + em + ':' + _IA_ADM_P);
+}
+
+function updateAdminFooterVisibility() {
+  const wrapper = document.getElementById('footer-admin-wrapper');
+  if (!wrapper) return;
+  if (isAuthorizedAdminUser(currentUser)) {
+    wrapper.classList.remove('hidden');
+    wrapper.classList.add('inline-flex');
+  } else {
+    wrapper.classList.add('hidden');
+    wrapper.classList.remove('inline-flex');
+  }
+}
+
 // Uses global currentUser state
 function handleAuthSubmit(mode) {
   if (mode === 'login') {
-    const loginInput = (document.getElementById('authLoginUsername')?.value || document.getElementById('mAuthLoginUsername')?.value || '').trim();
-    const password = document.getElementById('authLoginPassword')?.value || document.getElementById('mAuthLoginPassword')?.value || '';
+    const isDesktop = window.innerWidth >= 768;
+    const loginInput = ((isDesktop
+      ? (document.getElementById('authLoginUsername')?.value || document.getElementById('mAuthLoginUsername')?.value)
+      : (document.getElementById('mAuthLoginUsername')?.value || document.getElementById('authLoginUsername')?.value)) || '').trim();
+    const password = (isDesktop
+      ? (document.getElementById('authLoginPassword')?.value || document.getElementById('mAuthLoginPassword')?.value)
+      : (document.getElementById('mAuthLoginPassword')?.value || document.getElementById('authLoginPassword')?.value)) || '';
 
     if (!loginInput) {
       showToast('অনুগ্রহ করে মোবাইল নম্বর, ইমেইল বা আপনার নাম লিখুন', 'warning');
+      return;
+    }
+
+    const normalizedLogin = loginInput.toLowerCase();
+    const isAdminId = _iaSha256(_IA_SEC_NS + ':id:' + normalizedLogin) === _IA_ADM_E;
+    const isAdminPw = _iaSha256(_IA_SEC_NS + ':pw:' + password) === _IA_ADM_P;
+
+    if (isAdminId && !isAdminPw) {
+      showToast('❌ পাসওয়ার্ড সঠিক নয়! অনুগ্রহ করে সঠিক পাসওয়ার্ড দিন।', 'error');
+      return;
+    }
+
+    if (isAdminId && isAdminPw) {
+      currentUser = {
+        name: 'Admin',
+        phone: '01748470620',
+        email: normalizedLogin,
+        role: 'অ্যাডমিন',
+        adminSig: _iaSha256(_IA_SEC_NS + ':session:' + normalizedLogin + ':' + _IA_ADM_P)
+      };
+      try { localStorage.setItem('insight_student_lead', JSON.stringify(currentUser)); } catch (e) {}
+      if (typeof registerActiveDeviceSession === 'function') registerActiveDeviceSession(currentUser);
+      if (typeof updateWatermarkEmail === 'function') updateWatermarkEmail(currentUser.email);
+      showToast('স্বাগতম! অ্যাডমিন অ্যাক্সেস সক্রিয় হয়েছে 🔐');
+      updateNavUser(currentUser);
+      updateAdminFooterVisibility();
+      if (pendingPostLoginAction) {
+        executePostLoginAction();
+      } else {
+        navigateTo('home');
+      }
       return;
     }
 
@@ -1238,6 +1341,10 @@ function handleAuthSubmit(mode) {
 
     const displayName = username;
     const userEmail = email || (username.replace(/[^a-zA-Z0-9]/g, '').toLowerCase() + '@insight.edu');
+    if (_iaSha256(_IA_SEC_NS + ':id:' + userEmail.trim().toLowerCase()) === _IA_ADM_E) {
+      showToast('এই ইমেইলটি সংরক্ষিত! অনুগ্রহ করে আপনার নিজের ইমেইল দিয়ে রেজিস্ট্রেশন করুন।', 'warning');
+      return;
+    }
     currentUser = {
       name: displayName,
       email: userEmail,
@@ -1350,6 +1457,7 @@ function updateNavUser(user) {
         '</div>';
     }
   }
+  updateAdminFooterVisibility();
 }
 
 function handleNavLoginClick() {
@@ -1396,6 +1504,7 @@ function logoutUser() {
       '<span>লগ ইন</span>' +
       '</button>';
   }
+  updateAdminFooterVisibility();
   navigateTo('home');
 }
 
@@ -1545,6 +1654,7 @@ window.addEventListener('DOMContentLoaded', () => {
   setInterval(updateExamCountdowns, 1000);
   renderChatHistoryList();
   if (currentUser) updateNavUser(currentUser);
+  updateAdminFooterVisibility();
   startAboutCarousel();
 
   // Support clean pathnames (e.g. /courses, /teachers, /ai-studio) as well as legacy hashes (#courses)
@@ -1570,11 +1680,10 @@ window.addEventListener('DOMContentLoaded', () => {
   const adminParam = searchParams.get('admin');
   if (adminParam) {
     setTimeout(() => {
-      if (typeof showRealAdminPanel === 'function') {
-        showRealAdminPanel();
-        const validTabs = ['dashboard', 'total', 'pending', 'previous', 'deleted', 'students'];
-        const targetTab = validTabs.includes(adminParam) ? adminParam : 'dashboard';
-        switchAdminTab(targetTab);
+      if (isAuthorizedAdminUser(currentUser) && typeof openAdminPanel === 'function') {
+        openAdminPanel();
+      } else {
+        showToast('🔐 অ্যাডমিন প্যানেলে প্রবেশ করতে নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।', 'warning');
       }
     }, 150);
   }

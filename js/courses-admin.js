@@ -1142,6 +1142,10 @@ function openAdminPanelFromPending() {
 // ADMIN PANEL CONTROLLERS
 // -------------------------------------------------------------
 function openAdminPanel() {
+  if (typeof isAuthorizedAdminUser === 'function' && !isAuthorizedAdminUser(currentUser)) {
+    showToast('🔐 অ্যাডমিন প্যানেলে প্রবেশ করতে নির্ধারিত অ্যাডমিন অ্যাকাউন্ট দিয়ে লগইন করুন।', 'warning');
+    return;
+  }
   openAdminGateModal();
 }
 
@@ -1626,6 +1630,10 @@ function toggleAdminSidebar() {
 }
 
 function showRealAdminPanel() {
+  if (typeof isAuthorizedAdminUser === 'function' && !isAuthorizedAdminUser(currentUser)) {
+    showToast('🔐 অ্যাডমিন অ্যাক্সেস অনুমোদিত নয়!', 'error');
+    return;
+  }
   const modal = document.getElementById('adminOrdersModal');
   if (!modal) return;
 

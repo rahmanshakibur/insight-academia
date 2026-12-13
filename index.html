@@ -5637,7 +5637,7 @@
 
                 <!-- Password Field -->
                 <div class="relative flex items-center bg-[#ECEFF4] rounded-xl px-4 py-3.5 focus-within:ring-2 focus-within:ring-[#3FA0F7] focus-within:bg-white transition">
-                  <input type="password" id="authLoginPassword" placeholder="পাসওয়ার্ড লিখুন" value="" autocomplete="current-password" class="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none pr-8 font-medium" />
+                  <input type="password" id="authLoginPassword" placeholder="পাসওয়ার্ড লিখুন" value="" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleAuthSubmit('login')" class="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none pr-8 font-medium" />
                   <button type="button" onclick="togglePasswordVisibility('authLoginPassword', 'loginLockIcon')" class="absolute right-4 text-slate-700 hover:text-slate-900 cursor-pointer" title="পাসওয়ার্ড দেখুন / লুকান">
                     <svg id="loginLockIcon" class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"></path></svg>
                   </button>
@@ -5753,7 +5753,7 @@
                     <span class="absolute right-4 text-slate-700 pointer-events-none"><svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"></path></svg></span>
                   </div>
                   <div class="relative flex items-center bg-[#ECEFF4] rounded-xl px-4 py-3">
-                    <input type="password" id="mAuthLoginPassword" placeholder="পাসওয়ার্ড লিখুন" value="" autocomplete="current-password" class="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none pr-8 font-medium" />
+                    <input type="password" id="mAuthLoginPassword" placeholder="পাসওয়ার্ড লিখুন" value="" autocomplete="current-password" onkeydown="if(event.key==='Enter') handleAuthSubmit('login')" class="w-full bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none pr-8 font-medium" />
                   </div>
                   <div class="text-right">
                     <button type="button" onclick="handleForgotPassword()" class="text-xs text-slate-600 hover:text-[#3FA0F7] font-medium transition cursor-pointer">Forgot Password?</button>
@@ -5855,8 +5855,10 @@
           <a href="javascript:void(0)" onclick="openPolicyModal('terms')" class="hover:text-blue-600 font-medium transition cursor-pointer">ব্যবহারের শর্তাবলী</a>
           <span class="text-slate-300">•</span>
           <a href="javascript:void(0)" onclick="openPolicyModal('refund')" class="hover:text-blue-600 font-medium transition cursor-pointer">রিটার্ন ও রিফান্ড নীতি</a>
-          <span class="text-slate-300">•</span>
-          <a href="javascript:void(0)" onclick="openAdminPanel()" class="text-slate-500 hover:text-blue-600 font-bold flex items-center gap-1 transition cursor-pointer"><span>🔐 এডমিন প্যানেল</span></a>
+          <span id="footer-admin-wrapper" class="hidden items-center gap-3 sm:gap-4">
+            <span class="text-slate-300">•</span>
+            <a id="footer-admin-link" href="javascript:void(0)" onclick="openAdminPanel()" class="text-slate-500 hover:text-blue-600 font-bold inline-flex items-center gap-1 transition cursor-pointer"><span>🔐 এডমিন প্যানেল</span></a>
+          </span>
         </div>
       </div>
 
