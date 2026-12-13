@@ -193,10 +193,10 @@
   <link rel="stylesheet" href="css/style.css">
 
   <!-- KaTeX for High Quality Math Formulas -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" media="print" onload="this.media='all'">
+  <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" defer></script>
   <!-- Marked for Markdown Parsing -->
-  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js" defer></script>
 
 </head>
 <body class="bg-[#F8FAFC] text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-blue-600 selection:text-white">
@@ -305,17 +305,17 @@
     </div>
 
     <!-- Mobile Sub-Nav Pills -->
-    <div class="md:hidden flex items-center justify-around border-t border-slate-200/80 bg-white py-2 px-2 text-xs font-bold text-slate-600 overflow-x-auto">
-      <button onclick="navigateTo('home')" id="m-nav-home" data-i18n="nav_home" class="m-nav-btn text-blue-600 px-2 py-1">হোম</button>
-      <button onclick="navigateTo('courses')" id="m-nav-courses" data-i18n="nav_courses" class="m-nav-btn text-slate-600 px-2 py-1">কোর্সসমূহ</button>
-      <button onclick="navigateTo('teachers')" id="m-nav-teachers" data-i18n="nav_teachers" class="m-nav-btn text-slate-600 px-2 py-1">শিক্ষক</button>
-      <button onclick="navigateTo('ebooks')" id="m-nav-ebooks" data-i18n="nav_ebooks" class="m-nav-btn text-slate-600 px-2 py-1">ই-বুক</button>
-      <button onclick="navigateTo('home'); setTimeout(() => document.getElementById('about-section')?.scrollIntoView({behavior:'smooth'}), 100);" data-i18n="nav_about" class="m-nav-btn text-[#FF2E7E] px-2 py-1">সম্পর্কে</button>
-      <button onclick="openChottoBondhuWithDoorAnimation()" id="m-nav-chotto-bondhu" class="m-nav-btn text-sky-700 font-bold px-3 py-1 rounded-xl bg-sky-50 border border-sky-200 shrink-0">
+    <div class="md:hidden flex items-center justify-start sm:justify-around gap-1.5 border-t border-slate-200/80 bg-white py-2 px-2.5 text-xs font-bold text-slate-600 overflow-x-auto no-scrollbar">
+      <button onclick="navigateTo('home')" id="m-nav-home" data-i18n="nav_home" class="m-nav-btn text-blue-600 px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg">হোম</button>
+      <button onclick="navigateTo('courses')" id="m-nav-courses" data-i18n="nav_courses" class="m-nav-btn text-slate-600 px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg">কোর্সসমূহ</button>
+      <button onclick="navigateTo('teachers')" id="m-nav-teachers" data-i18n="nav_teachers" class="m-nav-btn text-slate-600 px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg">শিক্ষক</button>
+      <button onclick="navigateTo('ebooks')" id="m-nav-ebooks" data-i18n="nav_ebooks" class="m-nav-btn text-slate-600 px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg">ই-বুক</button>
+      <button onclick="navigateTo('home'); setTimeout(() => document.getElementById('about-section')?.scrollIntoView({behavior:'smooth'}), 50);" id="m-nav-about" data-i18n="nav_about" class="m-nav-btn text-[#FF2E7E] px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg">সম্পর্কে</button>
+      <button onclick="openChottoBondhuWithDoorAnimation()" id="m-nav-chotto-bondhu" class="m-nav-btn text-sky-700 font-bold px-3 py-1.5 rounded-xl bg-sky-50 border border-sky-200 shrink-0 whitespace-nowrap">
         ছোট্ট বন্ধু (AI সলভার)
       </button>
-      <div id="m-nav-auth-slot" class="flex items-center">
-        <button onclick="handleNavLoginClick()" id="m-nav-login" class="m-nav-btn text-blue-600 font-bold px-2.5 py-1 rounded-xl flex items-center gap-1 hover:bg-blue-50 transition">
+      <div id="m-nav-auth-slot" class="flex items-center shrink-0">
+        <button onclick="handleNavLoginClick()" id="m-nav-login" class="m-nav-btn text-blue-600 font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 hover:bg-blue-50 transition whitespace-nowrap shrink-0">
         <svg class="w-3.5 h-3.5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
           <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>
           <polyline points="10 16 14 12 10 8"/>

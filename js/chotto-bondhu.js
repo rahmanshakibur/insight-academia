@@ -18,11 +18,11 @@ function openChottoBondhuWithDoorAnimation() {
   entranceModal.classList.remove('hidden');
   portal.classList.remove('door-open');
 
-  // Trigger door swing after 150ms
+  // Trigger door swing immediately on next frame
   setTimeout(() => {
     portal.classList.add('door-open');
-    setTimeout(playDoorGreetingAudio, 300);
-  }, 150);
+    setTimeout(playDoorGreetingAudio, 200);
+  }, 30);
 
   // Support pressing 'Enter' key on keyboard to enter studio immediately
   window.removeEventListener('keydown', handleDoorModalKeydown);

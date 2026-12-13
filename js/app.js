@@ -247,10 +247,10 @@ function openOfflineCourseDetails(classId) {
     detailsView.classList.remove('hidden');
   }
 
-  // Scroll smoothly to offline section
+  // Scroll cleanly to offline section (instant on mobile to prevent scroll lag)
   const offlineSec = document.getElementById('wrapper-offline-section');
   if (offlineSec) {
-    offlineSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    offlineSec.scrollIntoView({ behavior: window.innerWidth < 768 ? 'auto' : 'smooth', block: 'start' });
   }
 }
 
@@ -263,7 +263,7 @@ function closeOfflineCourseDetails() {
   }
   const offlineSec = document.getElementById('wrapper-offline-section');
   if (offlineSec) {
-    offlineSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    offlineSec.scrollIntoView({ behavior: window.innerWidth < 768 ? 'auto' : 'smooth', block: 'start' });
   }
 }
 
@@ -271,9 +271,7 @@ function openOfflineEnrollModal(classId) {
   if (!currentUser) {
     pendingPostLoginAction = { type: 'offline_enroll', classId: classId || 'class8' };
     showToast('কোর্সে এনরোল করতে অনুগ্রহ করে প্রথমে লগইন করুন 🚀');
-    setTimeout(() => {
-      navigateTo('login');
-    }, 400);
+    navigateTo('login');
     return;
   }
   const data = offlineClassesData[classId] || offlineClassesData['class8'];
@@ -383,7 +381,7 @@ function navigateTo(pageId) {
   const targetPage = document.getElementById('page-' + pageId);
   if (targetPage) {
     targetPage.classList.add('active');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo(0, 0);
   }
 
   // Update clean URL for Googlebot and browser history
@@ -402,13 +400,13 @@ function navigateTo(pageId) {
     activeNav.className = 'nav-btn px-4 py-2 rounded-xl text-blue-600 bg-white shadow-xs font-bold transition-all';
   }
 
-  document.querySelectorAll('.m-nav-btn').forEach(btn => {
-    btn.className = 'm-nav-btn text-slate-600 px-2 py-1';
+  ['home', 'courses', 'teachers', 'ebooks'].forEach(id => {
+    const mBtn = document.getElementById('m-nav-' + id);
+    if (!mBtn) return;
+    mBtn.className = id === pageId
+      ? 'm-nav-btn text-blue-600 font-bold px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg bg-blue-50/70'
+      : 'm-nav-btn text-slate-600 px-2.5 py-1.5 whitespace-nowrap shrink-0 rounded-lg';
   });
-  const mActive = document.getElementById('m-nav-' + pageId);
-  if (mActive) {
-    mActive.className = 'm-nav-btn text-blue-600 font-bold px-2 py-1';
-  }
 
   // Special rule: when entering teacher page, always show SSC teacher panel first!
   if (pageId === 'teachers') {

@@ -3,8 +3,46 @@
    ========================================================================== */
 
 /* --- Core UI, Transitions & Chotto Bondhu Animations --- */
-body { font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif; -webkit-user-select: none; user-select: none; }
+html, body {
+  font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+a, button, summary, select, input, textarea, [onclick], [role="button"], .nav-btn, .m-nav-btn, .teacher-card-item {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
 input, textarea { -webkit-user-select: text; user-select: text; }
+
+/* Instant tactile tap response and mobile GPU compositing optimization */
+@media (hover: none) and (pointer: coarse) {
+  button:active, a:active, [onclick]:active, [role="button"]:active {
+    opacity: 0.85;
+    transition-duration: 50ms !important;
+  }
+  .transition-all, .transition-transform, .transition-colors {
+    transition-duration: 120ms !important;
+  }
+}
+
+@media (max-width: 767px) {
+  header.sticky,
+  #about-section .backdrop-blur-md,
+  #about-carousel .backdrop-blur-md,
+  .backdrop-blur-xs,
+  .backdrop-blur-sm {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .blur-3xl,
+  .blur-2xl {
+    filter: blur(18px) !important;
+  }
+}
 
 #policyModalBox {
   font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
@@ -23,14 +61,9 @@ input, textarea { -webkit-user-select: text; user-select: text; }
 
 .page-section {
   display: none;
-  opacity: 0;
-  transform: translateY(10px);
-  transition: opacity 0.25s ease-out, transform 0.25s ease-out;
 }
 .page-section.active {
   display: block;
-  opacity: 1;
-  transform: translateY(0);
 }
 
 @keyframes floatWatermark {
@@ -466,6 +499,7 @@ input, textarea { -webkit-user-select: text; user-select: text; }
   display: flex;
   gap: 1rem;
   width: max-content;
+  will-change: transform;
   animation: offlineTeacherMarquee 38s linear infinite;
 }
 .offline-marquee-track:hover {

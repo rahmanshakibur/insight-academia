@@ -171,7 +171,7 @@ function switchSSCMathView(view) {
       }
     }
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 function filterSSCMathVideos(group) {
@@ -306,7 +306,7 @@ function openOnlineSSCEnglishCourse() {
   navigateTo('course-ssc-english');
   // Always show Course Overview (Page 2) first
   switchSSCEnglishView('overview');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 function switchSSCEnglishView(viewName) {
@@ -320,7 +320,7 @@ function switchSSCEnglishView(viewName) {
     if (dash) dash.classList.add('hidden');
     if (overview) overview.classList.remove('hidden');
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 function filterSSCEnglishVideos(filterGroup) {
@@ -384,9 +384,7 @@ function openSSCEnglishVideoWatchModal(videoId) {
   if (!currentUser) {
     pendingPostLoginAction = { type: 'english_video', videoId: videoId };
     showToast('ক্লাসটি দেখতে অনুগ্রহ করে প্রথমে লগইন করুন 🚀');
-    setTimeout(() => {
-      navigateTo('login');
-    }, 400);
+    navigateTo('login');
     return;
   }
   const video = sscEnglishCourseVideos.find(v => v.id === videoId);
@@ -439,9 +437,7 @@ function openSSCMathVideoWatchModal(videoId) {
   if (!currentUser) {
     pendingPostLoginAction = { type: 'math_video', videoId: videoId };
     showToast('ক্লাসটি দেখতে অনুগ্রহ করে প্রথমে লগইন করুন 🚀');
-    setTimeout(() => {
-      navigateTo('login');
-    }, 400);
+    navigateTo('login');
     return;
   }
   const video = sscMathCourseVideos.find(v => v.id === videoId);
@@ -547,7 +543,7 @@ function switchEIView(view) {
     if (dashboard) dashboard.classList.add('hidden');
     if (overview) overview.classList.remove('hidden');
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  window.scrollTo(0, 0);
 }
 
 
@@ -630,9 +626,7 @@ function openOnlineStudentInfoModal(courseType) {
   if (!currentUser) {
     pendingPostLoginAction = { type: 'enroll_course', courseType: currentEnrollingCourse };
     showToast('কোর্সে এনরোল করতে অনুগ্রহ করে প্রথমে লগইন করুন 🚀');
-    setTimeout(() => {
-      navigateTo('login');
-    }, 400);
+    navigateTo('login');
     return;
   }
 
@@ -2631,9 +2625,7 @@ function openEIVideoWatchModal(videoId) {
   if (!currentUser) {
     pendingPostLoginAction = { type: 'ei_video', videoId: videoId };
     showToast('ক্লাসটি দেখতে অনুগ্রহ করে প্রথমে লগইন করুন 🚀');
-    setTimeout(() => {
-      navigateTo('login');
-    }, 400);
+    navigateTo('login');
     return;
   }
   updateActiveWatermark();

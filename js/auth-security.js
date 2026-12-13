@@ -1387,7 +1387,7 @@ function logoutUser() {
   }
   const mSlot = document.getElementById('m-nav-auth-slot');
   if (mSlot) {
-    mSlot.innerHTML = '<button onclick="handleNavLoginClick()" id="m-nav-login" class="m-nav-btn text-blue-600 font-bold px-2.5 py-1 rounded-xl flex items-center gap-1 hover:bg-blue-50 transition">' +
+    mSlot.innerHTML = '<button onclick="handleNavLoginClick()" id="m-nav-login" class="m-nav-btn text-blue-600 font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1 hover:bg-blue-50 transition whitespace-nowrap shrink-0">' +
       '<svg class="w-3.5 h-3.5 text-blue-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
       '<path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/>' +
       '<polyline points="10 16 14 12 10 8"/>' +
