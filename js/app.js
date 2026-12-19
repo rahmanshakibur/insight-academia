@@ -520,16 +520,19 @@ function filterOfflineDept(panelType, dept) {
     activeBtn.className = 'dept-btn-' + panelType + ' px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 shadow-xs transition-all cursor-pointer flex items-center';
   }
   
-  // In SSC: When science is filtered, place Mahdi after Anik (5th Science position); otherwise at the very end
+  // In SSC: When science is filtered, place Mahdi & Fahim after Anik; otherwise at the very end
   if (panelType === 'ssc') {
     const mahdiCard = document.getElementById('teacher-card-mahdi-ssc');
+    const fahimCard = document.getElementById('teacher-card-fahim-ssc');
     const anikCard = document.getElementById('teacher-card-anik-ssc');
     const grid = container.querySelector('.grid');
     if (mahdiCard && anikCard && grid) {
       if (dept === 'science') {
         anikCard.after(mahdiCard);
+        if (fahimCard) mahdiCard.after(fahimCard);
       } else {
         grid.appendChild(mahdiCard);
+        if (fahimCard) grid.appendChild(fahimCard);
       }
     }
   }
