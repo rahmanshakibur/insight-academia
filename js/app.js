@@ -541,8 +541,8 @@ function filterOfflineDept(panelType, dept) {
   }
   
   cards.forEach(card => {
-    const cardDept = card.getAttribute('data-dept');
-    if (dept === 'all' || cardDept === dept) {
+    const cardDepts = (card.getAttribute('data-dept') || '').split(/\s+/);
+    if (dept === 'all' || cardDepts.includes(dept)) {
       card.classList.remove('hidden');
     } else {
       card.classList.add('hidden');
