@@ -1,6 +1,6 @@
 # Insight Academia (ইনসাইট একাডেমিয়া)
 
-> Insight Academia (ইনসাইট একাডেমিয়া) is an SSC & HSC academic coaching and digital learning platform in Dhaka, Bangladesh (founded October 4, 2015). Slogan: "সহজ শেখা, সেরা প্রস্তুতি" (Easy Learning, Best Preparation). It offers both offline classroom batches (Class 6 to HSC, Shantibagh / Shahjahanpur, Dhaka) and structured online courses, e-books, and "Chotto Bondhu AI" — a 24/7 AI academic doubt-solver powered by Gemini with KaTeX math rendering.
+> Insight Academia (ইনসাইট একাডেমিয়া) is an SSC & HSC academic coaching and digital learning platform in Dhaka, Bangladesh (founded October 4, 2015). Slogan: "সহজ শেখা, সেরা প্রস্তুতি" (Easy Learning, Best Preparation). It offers both offline classroom batches (Class 6 to HSC, Main Branch: 10/1 Shantibagh, Dhaka) and structured online courses, e-books, and "Chotto Bondhu AI" — a 24/7 AI academic doubt-solver powered by Gemini with KaTeX math rendering.
 
 ## Core Pages
 
