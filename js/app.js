@@ -206,10 +206,43 @@ function filterOfflineClass(classId) {
   });
 }
 
+const JUNIOR_MARQUEE_ORDER = ['rajib', 'ikra', 'prity', 'rifat', 'shadhin', 'emon', 'fahim'];
+
+function updateOfflineMarqueeTeachers(classId) {
+  const track = document.querySelector('#offline-details-view .offline-marquee-track');
+  if (!track) return;
+  const isJuniorClass = classId === 'class6' || classId === 'class7' || classId === 'class8';
+
+  track.querySelectorAll('[data-marquee-teacher]').forEach(item => {
+    const key = item.getAttribute('data-marquee-teacher');
+    const setNum = parseInt(item.getAttribute('data-marquee-set') || '1', 10);
+    if (isJuniorClass) {
+      const idx = JUNIOR_MARQUEE_ORDER.indexOf(key);
+      if (idx === -1) {
+        item.classList.add('hidden');
+        item.style.order = '';
+      } else {
+        item.classList.remove('hidden');
+        item.style.order = String(setNum * 100 + idx);
+      }
+    } else {
+      item.classList.remove('hidden');
+      item.style.order = '';
+    }
+  });
+
+  track.querySelectorAll('[data-subject-badge="fahim"]').forEach(badge => {
+    badge.textContent = isJuniorClass ? 'বিজ্ঞান (Science)' : 'রসায়ন (Chemistry)';
+  });
+
+  track.style.animationDuration = isJuniorClass ? '22s' : '38s';
+}
+
 function openOfflineCourseDetails(classId) {
   if (!offlineClassesData[classId]) return;
   currentOfflineClassId = classId;
   const data = offlineClassesData[classId];
+  updateOfflineMarqueeTeachers(classId);
 
   // Update Detail View Elements
   const badge = document.getElementById('detail-view-badge');
