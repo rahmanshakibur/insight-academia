@@ -1,0 +1,33 @@
+# Insight Academia (ইনসাইট একাডেমিয়া)
+
+> Insight Academia (ইনসাইট একাডেমিয়া) is an SSC & HSC academic coaching and digital learning platform in Dhaka, Bangladesh (founded October 4, 2015). Slogan: "সহজ শেখা, সেরা প্রস্তুতি" (Easy Learning, Best Preparation). It offers both offline classroom batches (Class 6 to HSC, Shantibagh / Shahjahanpur, Dhaka) and structured online courses, e-books, and "Chotto Bondhu AI" — a 24/7 AI academic doubt-solver powered by Gemini with KaTeX math rendering.
+
+## Core Pages
+
+- [Home](https://insight-academia-alpha.vercel.app/): Overview, HSC-28 offline batch Insight - EBI 1.0, SSC-27 & HSC-27 exam countdowns, free demo classes, and platform introduction.
+- [Courses & Batches](https://insight-academia-alpha.vercel.app/courses): Online courses (HSC-27 EI Crash Course, SSC-27 Math Suggestion Course, SSC-27 English Suggestion & Test Paper Solving) and Offline academic batches (Class 6 through HSC).
+- [Teachers Panel](https://insight-academia-alpha.vercel.app/teachers): Online and Offline faculty directory covering SSC and HSC Science & Business Studies mentors.
+- [E-Books Library](https://insight-academia-alpha.vercel.app/ebooks): Academic textbooks and study resources for SSC & HSC students.
+- [Chotto Bondhu AI Studio](https://insight-academia-alpha.vercel.app/ai-studio): Interactive AI mentor and problem solver supporting Bangla/English text and math/physics/accounting/chemistry question images with KaTeX formulas.
+- [Classroom Portal](https://insight-academia-alpha.vercel.app/classroom): Student video classroom and learning portal.
+- [Student Login](https://insight-academia-alpha.vercel.app/login): Student login and registration portal.
+
+## Featured Course Pages
+
+- [HSC-27 EI Crash Course (Insight EI 1.0)](https://insight-academia-alpha.vercel.app/course-ei): Free online English & ICT crash course for HSC-27 students.
+- [SSC-27 Math Suggestion Course](https://insight-academia-alpha.vercel.app/course-ssc-math): Focused SSC-27 General Mathematics suggestion and CQ/MCQ preparation course.
+- [SSC-27 English Suggestion & Test Paper Solving](https://insight-academia-alpha.vercel.app/course-ssc-english): Structured SSC-27 English test paper and suggestion preparation course.
+
+## Leadership & Engineering
+
+- **Founder & CEO**: Tarequl Islam Rajib (তারেকুল ইসলাম রাজিব), University of Dhaka
+- **Co-Founder**: Farukul Islam Noyon (ফারুকুল ইসলাম নয়ন)
+- **Lead Software Engineer & ICT Instructor**: Md. Sakibur Rahman / Shadhin (মোঃ সাকিবুর রহমান), Southeast University, Founder of Code Cafe by Sakib
+
+## Contact & Official Channels
+
+- Website: https://insight-academia-alpha.vercel.app/
+- Phone / WhatsApp Helpline: +8801748470620
+- Email: iinsight.academiaa@gmail.com
+- YouTube: https://www.youtube.com/@InsightAcademia-k2v
+- Sitemap: https://insight-academia-alpha.vercel.app/sitemap.xml

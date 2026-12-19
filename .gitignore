@@ -20,6 +20,7 @@
 # Whitelist Web Standards, PWA Icons & SEO
 !robots.txt
 !sitemap.xml
+!llms.txt
 !favicon.ico
 !favicon.png
 !apple-touch-icon.png
