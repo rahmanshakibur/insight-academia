@@ -558,45 +558,38 @@ function filterOfflineDept(panelType, dept) {
     card.style.order = '';
   });
 
-  // In SSC: Dynamic positioning for Science vs Humanities vs All/Business
+  // In SSC: Department-specific card order via CSS grid order
   if (panelType === 'ssc') {
-    const mahdiCard = document.getElementById('teacher-card-mahdi-ssc');
-    const fahimCard = document.getElementById('teacher-card-fahim-ssc');
-    const hridoyCard = document.getElementById('teacher-card-hridoy-ssc');
-    const anikCard = document.getElementById('teacher-card-anik-ssc');
-    const emonCard = document.getElementById('teacher-card-emon-ssc');
-    const nituCard = document.getElementById('teacher-card-nitu-ssc');
-    const humayunCard = document.getElementById('teacher-card-humayun-ssc');
-    const grid = container.querySelector('.grid');
-    if (mahdiCard && anikCard && grid) {
-      if (dept === 'science') {
-        anikCard.after(mahdiCard);
-        if (fahimCard) mahdiCard.after(fahimCard);
-        if (hridoyCard) (fahimCard || mahdiCard).after(hridoyCard);
-        if (nituCard) grid.appendChild(nituCard);
-        if (humayunCard) grid.appendChild(humayunCard);
-      } else if (dept === 'humanities') {
-        const humanitiesOrder = [
-          'teacher-card-rajib-ssc',
-          'teacher-card-ikra-ssc',
-          'teacher-card-sakib-ssc',
-          'teacher-card-emon-ssc',
-          'teacher-card-nitu-ssc',
-          'teacher-card-humayun-ssc',
-          'teacher-card-prity-ssc',
-          'teacher-card-rifat-ssc'
-        ];
-        humanitiesOrder.forEach((id, idx) => {
-          const el = document.getElementById(id);
-          if (el) el.style.order = String(idx + 1);
-        });
-      } else {
-        grid.appendChild(mahdiCard);
-        if (fahimCard) grid.appendChild(fahimCard);
-        if (hridoyCard) grid.appendChild(hridoyCard);
-        if (nituCard) grid.appendChild(nituCard);
-        if (humayunCard) grid.appendChild(humayunCard);
-      }
+    const sscDeptOrders = {
+      science: [
+        'teacher-card-rajib-ssc',
+        'teacher-card-ikra-ssc',
+        'teacher-card-sakib-ssc',
+        'teacher-card-emon-ssc',
+        'teacher-card-anik-ssc',
+        'teacher-card-hridoy-ssc',
+        'teacher-card-rifat-ssc',
+        'teacher-card-prity-ssc',
+        'teacher-card-mahdi-ssc',
+        'teacher-card-fahim-ssc'
+      ],
+      humanities: [
+        'teacher-card-rajib-ssc',
+        'teacher-card-ikra-ssc',
+        'teacher-card-sakib-ssc',
+        'teacher-card-emon-ssc',
+        'teacher-card-nitu-ssc',
+        'teacher-card-humayun-ssc',
+        'teacher-card-prity-ssc',
+        'teacher-card-rifat-ssc'
+      ]
+    };
+    const deptOrder = sscDeptOrders[dept];
+    if (deptOrder) {
+      deptOrder.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (el) el.style.order = String(idx + 1);
+      });
     }
   }
   
