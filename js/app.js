@@ -576,12 +576,12 @@ function filterOfflineDept(panelType, dept) {
       humanities: [
         'teacher-card-rajib-ssc',
         'teacher-card-ikra-ssc',
-        'teacher-card-sakib-ssc',
-        'teacher-card-emon-ssc',
         'teacher-card-nitu-ssc',
         'teacher-card-humayun-ssc',
-        'teacher-card-prity-ssc',
-        'teacher-card-rifat-ssc'
+        'teacher-card-sakib-ssc',
+        'teacher-card-emon-ssc',
+        'teacher-card-rifat-ssc',
+        'teacher-card-prity-ssc'
       ]
     };
     const deptOrder = sscDeptOrders[dept];
