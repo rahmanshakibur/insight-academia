@@ -553,6 +553,11 @@ function filterOfflineDept(panelType, dept) {
     activeBtn.className = 'dept-btn-' + panelType + ' px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-800 shadow-xs transition-all cursor-pointer flex items-center';
   }
   
+  // Reset any custom flex/grid ordering on all cards in this panel
+  cards.forEach(card => {
+    card.style.order = '';
+  });
+
   // In SSC: Dynamic positioning for Science vs Humanities vs All/Business
   if (panelType === 'ssc') {
     const mahdiCard = document.getElementById('teacher-card-mahdi-ssc');
@@ -561,6 +566,7 @@ function filterOfflineDept(panelType, dept) {
     const anikCard = document.getElementById('teacher-card-anik-ssc');
     const emonCard = document.getElementById('teacher-card-emon-ssc');
     const nituCard = document.getElementById('teacher-card-nitu-ssc');
+    const humayunCard = document.getElementById('teacher-card-humayun-ssc');
     const grid = container.querySelector('.grid');
     if (mahdiCard && anikCard && grid) {
       if (dept === 'science') {
@@ -568,16 +574,28 @@ function filterOfflineDept(panelType, dept) {
         if (fahimCard) mahdiCard.after(fahimCard);
         if (hridoyCard) (fahimCard || mahdiCard).after(hridoyCard);
         if (nituCard) grid.appendChild(nituCard);
+        if (humayunCard) grid.appendChild(humayunCard);
       } else if (dept === 'humanities') {
-        grid.appendChild(mahdiCard);
-        if (fahimCard) grid.appendChild(fahimCard);
-        if (hridoyCard) grid.appendChild(hridoyCard);
-        if (nituCard && emonCard) emonCard.after(nituCard);
+        const humanitiesOrder = [
+          'teacher-card-rajib-ssc',
+          'teacher-card-ikra-ssc',
+          'teacher-card-sakib-ssc',
+          'teacher-card-emon-ssc',
+          'teacher-card-nitu-ssc',
+          'teacher-card-humayun-ssc',
+          'teacher-card-prity-ssc',
+          'teacher-card-rifat-ssc'
+        ];
+        humanitiesOrder.forEach((id, idx) => {
+          const el = document.getElementById(id);
+          if (el) el.style.order = String(idx + 1);
+        });
       } else {
         grid.appendChild(mahdiCard);
         if (fahimCard) grid.appendChild(fahimCard);
         if (hridoyCard) grid.appendChild(hridoyCard);
         if (nituCard) grid.appendChild(nituCard);
+        if (humayunCard) grid.appendChild(humayunCard);
       }
     }
   }
