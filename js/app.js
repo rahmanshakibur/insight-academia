@@ -234,6 +234,9 @@ function updateOfflineMarqueeTeachers(classId) {
   track.querySelectorAll('[data-subject-badge="fahim"]').forEach(badge => {
     badge.textContent = isJuniorClass ? 'বিজ্ঞান (Science)' : 'রসায়ন (Chemistry)';
   });
+  track.querySelectorAll('[data-subject-badge="shadhin"]').forEach(badge => {
+    badge.textContent = isJuniorClass ? 'সাধারণ গণিত' : 'গণিত ও আইসিটি';
+  });
 
   track.style.animationDuration = isJuniorClass ? '22s' : '38s';
 }
