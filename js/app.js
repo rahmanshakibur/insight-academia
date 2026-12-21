@@ -206,18 +206,25 @@ function filterOfflineClass(classId) {
   });
 }
 
-const JUNIOR_MARQUEE_ORDER = ['rajib', 'ikra', 'prity', 'rifat', 'shadhin', 'emon', 'fahim'];
+const JUNIOR_BASE_ORDER = ['rajib', 'ikra', 'prity', 'rifat', 'shadhin', 'emon'];
+const JUNIOR_SCIENCE_TEACHER = {
+  class6: 'saeed',
+  class7: 'saeed',
+  class8: 'fahim'
+};
 
 function updateOfflineMarqueeTeachers(classId) {
   const track = document.querySelector('#offline-details-view .offline-marquee-track');
   if (!track) return;
-  const isJuniorClass = classId === 'class6' || classId === 'class7' || classId === 'class8';
+  const scienceKey = JUNIOR_SCIENCE_TEACHER[classId] || null;
+  const isJuniorClass = Boolean(scienceKey);
+  const juniorOrder = isJuniorClass ? [...JUNIOR_BASE_ORDER, scienceKey] : null;
 
   track.querySelectorAll('[data-marquee-teacher]').forEach(item => {
     const key = item.getAttribute('data-marquee-teacher');
     const setNum = parseInt(item.getAttribute('data-marquee-set') || '1', 10);
     if (isJuniorClass) {
-      const idx = JUNIOR_MARQUEE_ORDER.indexOf(key);
+      const idx = juniorOrder.indexOf(key);
       if (idx === -1) {
         item.classList.add('hidden');
         item.style.order = '';
@@ -231,8 +238,9 @@ function updateOfflineMarqueeTeachers(classId) {
     }
   });
 
-  track.querySelectorAll('[data-subject-badge="fahim"]').forEach(badge => {
-    badge.textContent = isJuniorClass ? 'বিজ্ঞান (Science)' : 'রসায়ন (Chemistry)';
+  const juniorScienceText = isJuniorClass ? 'বিজ্ঞান (Science)' : 'রসায়ন (Chemistry)';
+  track.querySelectorAll('[data-subject-badge="fahim"], [data-subject-badge="saeed"]').forEach(badge => {
+    badge.textContent = juniorScienceText;
   });
   track.querySelectorAll('[data-subject-badge="shadhin"]').forEach(badge => {
     badge.textContent = isJuniorClass ? 'সাধারণ গণিত' : 'গণিত ও আইসিটি';
