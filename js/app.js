@@ -567,6 +567,7 @@ function filterOfflineDept(panelType, dept) {
         'teacher-card-sakib-ssc',
         'teacher-card-emon-ssc',
         'teacher-card-anik-ssc',
+        'teacher-card-saeed-ssc',
         'teacher-card-fahim-ssc',
         'teacher-card-mahdi-ssc',
         'teacher-card-hridoy-ssc',
